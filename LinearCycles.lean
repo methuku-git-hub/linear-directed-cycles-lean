@@ -54,3 +54,4 @@ public import LinearCycles.NeighborhoodMoment
 public import LinearCycles.CoreOverlap
 public import LinearCycles.OverlapMoments
 public import LinearCycles.StationaryPairs
+public import LinearCycles.PositiveLevels
