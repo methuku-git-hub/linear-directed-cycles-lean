@@ -67,3 +67,7 @@ public import LinearCycles.PathBlend
 public import LinearCycles.TurnSteps
 public import LinearCycles.PoolPositive
 public import LinearCycles.SeedTraffic
+public import LinearCycles.OfferPartners
+public import LinearCycles.WholeRecords
+public import LinearCycles.SamplePartners
+public import LinearCycles.ItineraryProduct
