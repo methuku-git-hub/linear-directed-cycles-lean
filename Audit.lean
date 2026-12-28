@@ -225,3 +225,17 @@ open LinearCycles
 #print axioms Intervals.Model.Ready.positive
 #print axioms Intervals.Model.prior_mean
 #print axioms Intervals.Model.Ready.order_square
+#print axioms Pieces.pair_end
+#print axioms Pieces.draw_cap
+#print axioms Pieces.slot_step
+#print axioms Pieces.slot_end
+#print axioms Pieces.frame_turn
+#print axioms Pieces.stationary_st
+#print axioms Pieces.metric_continuous
+#print axioms Pieces.metric_volume
+#print axioms Pieces.preserved
+#print axioms Pieces.framed
+#print axioms Pieces.final_slot
+#print axioms Pieces.geometric_sum
+#print axioms Pieces.allowance_sum
+#print axioms Pieces.prepared
