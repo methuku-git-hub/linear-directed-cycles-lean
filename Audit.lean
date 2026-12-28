@@ -64,3 +64,11 @@ open LinearCycles
 #print axioms Tour.near_card
 #print axioms Tour.euler
 #print axioms Tour.route
+#print axioms Lopsided.choice
+#print axioms Tour.pattern_bound
+#print axioms Tour.avoid_patterns
+#print axioms Tour.avoid_pairs
+#print axioms Tour.compatible
+#print axioms Tour.short_tour
+#print axioms Tour.two_color
+#print axioms Tour.incident_cycle
