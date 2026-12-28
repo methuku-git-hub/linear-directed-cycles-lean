@@ -40,3 +40,6 @@ public import LinearCycles.IndependentPrice
 public import LinearCycles.EndpointAverage
 public import LinearCycles.WalkAlternative
 public import LinearCycles.ListSplit
+public import LinearCycles.PriorKernel
+public import LinearCycles.TaxRow
+public import LinearCycles.RotatedRisk
