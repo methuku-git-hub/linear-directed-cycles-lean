@@ -32,3 +32,4 @@ public import LinearCycles.WalkBudget
 public import LinearCycles.SelectedScale
 public import LinearCycles.MetricLocality
 public import LinearCycles.CutKernel
+public import LinearCycles.TrialKernel
