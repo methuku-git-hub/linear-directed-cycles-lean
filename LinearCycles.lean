@@ -17,3 +17,4 @@ public import LinearCycles.TestIndex
 public import LinearCycles.ChargeCycle
 public import LinearCycles.SymmetricRoute
 public import LinearCycles.LargeForward
+public import LinearCycles.TwoSided

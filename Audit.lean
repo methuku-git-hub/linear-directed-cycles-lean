@@ -131,3 +131,17 @@ open LinearCycles
 #print axioms Tests.Frame.cycle
 #print axioms Tests.covered_cycle
 #print axioms large_forward
+#print axioms Subdivision.side_side
+#print axioms Subdivision.divide_side
+#print axioms Subdivision.Sperner.full
+#print axioms Subdivision.Mesh.shrink
+#print axioms Subdivision.common_point
+#print axioms Kernel.lazy_stochastic
+#print axioms Kernel.avg_smooth
+#print axioms Kernel.common_rows
+#print axioms Kernel.blend_cost
+#print axioms Info.variation_bound
+#print axioms Info.project
+#print axioms Info.chain_cost
+#print axioms Info.smooth_divergence
+#print axioms Info.two_sided
