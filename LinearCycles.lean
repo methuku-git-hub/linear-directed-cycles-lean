@@ -59,3 +59,7 @@ public import LinearCycles.PreparedCores
 public import LinearCycles.SiteBalls
 public import LinearCycles.FamilyTests
 public import LinearCycles.ActualBounds
+public import LinearCycles.ConditionalBonus
+public import LinearCycles.RootRestore
+public import LinearCycles.WeightedSets
+public import LinearCycles.TurnTest
