@@ -50,3 +50,4 @@ public import LinearCycles.DiffuseAlternative
 public import LinearCycles.LogarithmicBound
 public import LinearCycles.ShortExterior
 public import LinearCycles.ConditionalDistance
+public import LinearCycles.NeighborhoodMoment
