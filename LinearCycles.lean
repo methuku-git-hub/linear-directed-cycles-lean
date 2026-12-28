@@ -23,3 +23,4 @@ public import LinearCycles.UnboundedScales
 public import LinearCycles.SlotWeights
 public import LinearCycles.Screen
 public import LinearCycles.SlotReach
+public import LinearCycles.StopRows

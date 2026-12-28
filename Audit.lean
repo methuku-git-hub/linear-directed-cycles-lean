@@ -178,3 +178,12 @@ open LinearCycles
 #print axioms Geometry.raw_pair
 #print axioms Restriction.screen_score
 #print axioms Restriction.screen_continuous
+#print axioms Restriction.failed_score
+#print axioms Restriction.accepted_tax
+#print axioms Restriction.loss_degree
+#print axioms Restriction.loss_small
+#print axioms Restriction.forced
+#print axioms Restriction.terminal_mass
+#print axioms Restriction.terminal_cont
+#print axioms Restriction.loss_cont
+#print axioms Restriction.stop_rows
