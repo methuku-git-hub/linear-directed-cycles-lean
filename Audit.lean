@@ -601,3 +601,7 @@ open LinearCycles
 #print axioms Pieces.CoreClass.prepared
 #print axioms Pieces.CoreClass.admissible
 #print axioms Pieces.CoreClass.initial_loss
+#print axioms Pieces.far_bound
+#print axioms Pieces.CoreClass.far_slot
+#print axioms Pieces.CoreClass.nonbulk_balls
+#print axioms Pieces.TwoBalls.nearby
