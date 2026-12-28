@@ -154,3 +154,17 @@ open LinearCycles
 #print axioms Cuts.information_budget
 #print axioms Cuts.score_bound
 #print axioms Cuts.cut_smooth
+#print axioms Diffuse.cover
+#print axioms Diffuse.cycle
+#print axioms Kernel.Guess.append
+#print axioms Kernel.Guess.prepend
+#print axioms Kernel.Guess.bad_middle
+#print axioms Kernel.terminal_guess
+#print axioms Kernel.length_loss
+#print axioms Kernel.common_length
+#print axioms Kernel.Chosen.diffuse
+#print axioms piece_range
+#print axioms local_growth
+#print axioms WalkScale.order
+#print axioms walk_scale_cycle
+#print axioms unbounded_scales
