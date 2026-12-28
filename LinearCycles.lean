@@ -29,3 +29,6 @@ public import LinearCycles.SpacingBudget
 public import LinearCycles.TagAtoms
 public import LinearCycles.ForcedLength
 public import LinearCycles.WalkBudget
+public import LinearCycles.SelectedScale
+public import LinearCycles.MetricLocality
+public import LinearCycles.CutKernel
