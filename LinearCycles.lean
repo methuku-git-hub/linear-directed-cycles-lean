@@ -48,3 +48,4 @@ public import LinearCycles.NestedRoot
 public import LinearCycles.EarlyKernel
 public import LinearCycles.DiffuseAlternative
 public import LinearCycles.LogarithmicBound
+public import LinearCycles.ShortExterior
