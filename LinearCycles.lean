@@ -35,3 +35,6 @@ public import LinearCycles.CutKernel
 public import LinearCycles.TrialKernel
 public import LinearCycles.BlockCount
 public import LinearCycles.CutMass
+public import LinearCycles.WalkSnapshot
+public import LinearCycles.IndependentPrice
+public import LinearCycles.EndpointAverage
