@@ -145,3 +145,12 @@ open LinearCycles
 #print axioms Info.chain_cost
 #print axioms Info.smooth_divergence
 #print axioms Info.two_sided
+#print axioms Cuts.weight_shift
+#print axioms Cuts.mass_lb
+#print axioms Cuts.movement_bound
+#print axioms Cuts.eval_change
+#print axioms Cuts.shift_kernel
+#print axioms Cuts.block_smooth
+#print axioms Cuts.information_budget
+#print axioms Cuts.score_bound
+#print axioms Cuts.cut_smooth
