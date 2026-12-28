@@ -4,3 +4,6 @@ public import LinearCycles.SmallGrowth
 public import LinearCycles.Marks
 public import LinearCycles.SlowKernel
 public import LinearCycles.HitMass
+public import LinearCycles.Consequence
+public import LinearCycles.Deficit
+public import LinearCycles.Variance

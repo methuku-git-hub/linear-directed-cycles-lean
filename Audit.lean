@@ -26,3 +26,17 @@ open LinearCycles
 #print axioms Law.Tests.reservations
 #print axioms Law.Tests.outside_jump
 #print axioms Law.Tests.bound_by_marks
+#print axioms path_missed_fraction
+#print axioms dense_case
+#print axioms component_transitive
+#print axioms path_consequence
+#print axioms symmetric_circumference
+#print axioms undirected_consequence
+#print axioms small_growth_consequences
+#print axioms Law.oscillation_variance
+#print axioms Law.osc_tail
+#print axioms Feedback.feedback
+#print axioms Comparison.masked_mean
+#print axioms Comparison.round_bound
+#print axioms Comparison.keep_invariant
+#print axioms Comparison.distant

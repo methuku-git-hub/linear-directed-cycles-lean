@@ -16,7 +16,7 @@ The perimeter gap is the number of vertices omitted by a longest directed cycle.
 | $6m^2$ | Even $m\ge 2$ | Exactly $m^2$ | Two-generator Cayley digraph |
 | $6m^2$ | Odd $m\ge 3$ | Exactly $m^2-3$ | Two-generator Cayley digraph |
 
-In both Cayley rows every simple directed path has at most $5m^2+20m$ **vertices**. Breaking a cycle gives the lower bound $5m^2$ on the maximum number of path vertices. Thus the number missed by a longest path is between $m^2-20m$ and $m^2$, and the missed fraction tends to $1/6$. The finite inequalities and the unboundedness assertion are in [Examples.lean](LinearCycles/Examples.lean).
+In both Cayley rows every simple directed path has at most $5m^2+20m$ **vertices**. Breaking a cycle gives the lower bound $5m^2$ on the maximum number of path vertices. Thus the number missed by a longest path is between $m^2-20m$ and $m^2$, and the missed fraction tends to $1/6$. The finite inequalities and the unboundedness assertion are in [Examples.lean](LinearCycles/Examples.lean). The [limit theorem](LinearCycles/Deficit.lean) uses the maximum path length in arcs and adds one to count vertices.
 
 ### Proof guide
 
@@ -39,9 +39,13 @@ The target is a single real $\delta>0$ working for every order $n\ge 2$ and ever
 | [Transport](LinearCycles/Transport.lean) | Two-sided stopped concentration for simultaneous finite martingales with the exponent constant $1/(32(C+1))$. |
 | [Tilt](LinearCycles/Tilt.lean) and [Windows](LinearCycles/Windows.lean) | The conditional exposure identity, mean absolute change, six-coordinate comparison and cost of adding a window in Section 5.5. |
 | [Reservations](LinearCycles/Reservations.lean) and [HitMass](LinearCycles/HitMass.lean) | Concentration of families of path tests given the initial, budget and joint jump bounds. The jump outside the event supports is at most three times the maximum hit mass. |
+| [Oscillation](LinearCycles/Oscillation.lean) and [OscTail](LinearCycles/OscTail.lean) | The jump and variance bounds for an arbitrary coordinate oscillation estimate, with an exponential upper tail using a looser absolute constant. |
+| [Correction](LinearCycles/Correction.lean), [Comparison](LinearCycles/Comparison.lean) and [Variance](LinearCycles/Variance.lean) | The single-contact feedback inequality, comparison drift and clipped update given the stated error allowances, and the variance calculation for the distant sum. |
+| [Degree](LinearCycles/Degree.lean) | A linear cycle whenever the minimum indegree is at least a fixed positive fraction of the order. |
+| [Consequence](LinearCycles/Consequence.lean) | The path ratio for possibly disconnected graphs and the undirected bound at a fixed small-growth scale. The unrestricted implications of a uniform bound are in [Component](LinearCycles/Component.lean) and [Undirected](LinearCycles/Undirected.lean). |
 | [Marks](LinearCycles/Marks.lean) | Simultaneous marked trimming and an explicit positive cycle fraction when the requisite cyclic walks and mark counts are available. |
 
-The small-growth proof uses the earlier proved finite tripling structure theorem, a central commutator count and lifting from free abelian actions. It introduces no structural axiom. The walk construction is missing in general. In particular the sparse tour, graph-specific bounds for simultaneous reservations and iterative disjoint selection needed for the large-growth argument have not been established here. None of these assertions is assumed by the proof of Theorem 1.1.
+The small-growth proof uses the earlier proved finite tripling structure theorem, a central commutator count and lifting from free abelian actions. It introduces no structural axiom. The walk construction is missing in general. In particular the sparse tour, graph-specific bounds for simultaneous reservations and iterative disjoint selection needed for the large-growth argument have not been established here. The general target is defined as `LinearCycles.DirectedLinear`. The implications using `LinearBound δ` do not prove the existence of δ. None of these assertions is assumed by the proof of Theorem 1.1.
 
 ## Build and check
 
