@@ -36,9 +36,12 @@ The target is a single real $\delta>0$ working for every order $n\ge 2$ and ever
 | [SmallGrowth](LinearCycles/SmallGrowth.lean) | For an absolute $\epsilon>0$ and every sufficiently large fixed $s$, an underlying ball of size at most $\epsilon s^3$ implies a cycle of length at least $\delta_s n$ for some $\delta_s>0$ independent of the graph. |
 | [FixedScale](LinearCycles/FixedScale.lean) | A finite reduction using two growth estimates. At arbitrarily large fixed scales there is a linear cycle, a large forward ball, or a specified violation of the slow-step inequality. |
 | [SlowKernel](LinearCycles/SlowKernel.lean) | In the last alternative, a uniform forward-ball kernel passes the row and conditional middle-vertex estimates. |
+| [Transport](LinearCycles/Transport.lean) | Two-sided stopped concentration for simultaneous finite martingales with the exponent constant $1/(32(C+1))$. |
+| [Tilt](LinearCycles/Tilt.lean) and [Windows](LinearCycles/Windows.lean) | The conditional exposure identity, mean absolute change, six-coordinate comparison and cost of adding a window in Section 5.5. |
+| [Reservations](LinearCycles/Reservations.lean) and [HitMass](LinearCycles/HitMass.lean) | Concentration of families of path tests given the initial, budget and joint jump bounds. The jump outside the event supports is at most three times the maximum hit mass. |
 | [Marks](LinearCycles/Marks.lean) | Simultaneous marked trimming and an explicit positive cycle fraction when the requisite cyclic walks and mark counts are available. |
 
-The small-growth proof uses the earlier proved finite tripling structure theorem, a central commutator count and lifting from free abelian actions. It introduces no structural axiom. The walk construction is missing in general. In particular the sparse tour, simultaneous reservations and iterative disjoint selection needed for the large-growth argument have not been established here. None of these assertions is assumed by the proof of Theorem 1.1.
+The small-growth proof uses the earlier proved finite tripling structure theorem, a central commutator count and lifting from free abelian actions. It introduces no structural axiom. The walk construction is missing in general. In particular the sparse tour, graph-specific bounds for simultaneous reservations and iterative disjoint selection needed for the large-growth argument have not been established here. None of these assertions is assumed by the proof of Theorem 1.1.
 
 ## Build and check
 

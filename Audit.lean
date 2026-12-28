@@ -17,3 +17,12 @@ open LinearCycles
 #print axioms retain_fraction
 #print axioms fixed_scale
 #print axioms slow_kernel
+#print axioms Law.reveal_conditioned
+#print axioms Law.exposure_id
+#print axioms Law.outside_variation
+#print axioms Law.six_coordinates
+#print axioms Law.window_test
+#print axioms Transport.concentration
+#print axioms Law.Tests.reservations
+#print axioms Law.Tests.outside_jump
+#print axioms Law.Tests.bound_by_marks
