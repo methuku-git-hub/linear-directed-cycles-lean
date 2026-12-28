@@ -120,3 +120,14 @@ open LinearCycles
 #print axioms Tests.Frame.cheap
 #print axioms Tests.translated_route
 #print axioms Tests.profile_traffic
+#print axioms Tests.active_mean
+#print axioms Tests.pair_mean
+#print axioms Tests.both_mean
+#print axioms Tests.Frame.track_local
+#print axioms Tests.event_bound
+#print axioms Tests.Frame.site_cost
+#print axioms Tests.Frame.miss_cost
+#print axioms Tests.Frame.cost
+#print axioms Tests.Frame.cycle
+#print axioms Tests.covered_cycle
+#print axioms large_forward
