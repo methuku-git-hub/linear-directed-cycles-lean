@@ -57,3 +57,4 @@ public import LinearCycles.StationaryPairs
 public import LinearCycles.PositiveLevels
 public import LinearCycles.PreparedCores
 public import LinearCycles.SiteBalls
+public import LinearCycles.FamilyTests
