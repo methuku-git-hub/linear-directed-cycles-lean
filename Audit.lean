@@ -59,3 +59,8 @@ open LinearCycles
 #print axioms Kernel.assigns_support
 #print axioms Kernel.cut_weight
 #print axioms fixed_network
+#print axioms Tour.exact_balance
+#print axioms Tour.pass
+#print axioms Tour.near_card
+#print axioms Tour.euler
+#print axioms Tour.route
