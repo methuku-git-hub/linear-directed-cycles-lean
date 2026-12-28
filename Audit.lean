@@ -515,3 +515,16 @@ open LinearCycles
 #print axioms Pieces.sufficient_wait
 #print axioms Pieces.wait_budget
 #print axioms Pieces.CoreClass.neighborhood_moment
+#print axioms Pieces.psi_inverse
+#print axioms Pieces.shell_affinity
+#print axioms Pieces.LinearVisits.soft_sum
+#print axioms Pieces.mixWeight_sum
+#print axioms Pieces.exp_mix
+#print axioms Pieces.overlapRate_pos
+#print axioms Pieces.LinearVisits.soft_exp
+#print axioms Pieces.LinearVisits.soft_mean
+#print axioms Pieces.core_sum
+#print axioms Pieces.overlap_translate
+#print axioms Pieces.Selected.slot_list
+#print axioms Pieces.CoreClass.count_mean
+#print axioms Pieces.CoreClass.moment
