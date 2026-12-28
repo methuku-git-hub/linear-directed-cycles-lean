@@ -202,3 +202,15 @@ open LinearCycles
 #print axioms Intervals.strict_joint
 #print axioms Intervals.spacing_bound
 #print axioms Intervals.spacing_budget
+#print axioms Intervals.dyadic_sum
+#print axioms Intervals.dyadic_budget
+#print axioms Intervals.mark_mean
+#print axioms Intervals.no_triple
+#print axioms Intervals.tag_count
+#print axioms Intervals.low_tax
+#print axioms Intervals.Model.cheap_bound
+#print axioms Intervals.Model.three_endpoints
+#print axioms Intervals.Model.Preserves.test
+#print axioms Intervals.Model.Framed.suffix
+#print axioms Intervals.Model.prior_atom
+#print axioms Intervals.Model.atom
