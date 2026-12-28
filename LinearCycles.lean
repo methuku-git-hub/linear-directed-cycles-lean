@@ -38,3 +38,5 @@ public import LinearCycles.CutMass
 public import LinearCycles.WalkSnapshot
 public import LinearCycles.IndependentPrice
 public import LinearCycles.EndpointAverage
+public import LinearCycles.WalkAlternative
+public import LinearCycles.ListSplit
