@@ -51,3 +51,11 @@ open LinearCycles
 #print axioms Kernel.sample_centers
 #print axioms centers_at_scale
 #print axioms fixed_centers
+#print axioms Kernel.exact_balance
+#print axioms Kernel.arc_span
+#print axioms Kernel.eligible_score
+#print axioms Kernel.eligible_bound
+#print axioms Kernel.assigns_budget
+#print axioms Kernel.assigns_support
+#print axioms Kernel.cut_weight
+#print axioms fixed_network
