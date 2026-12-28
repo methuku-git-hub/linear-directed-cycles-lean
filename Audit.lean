@@ -109,3 +109,14 @@ open LinearCycles
 #print axioms Tests.charge_depends
 #print axioms Tests.light_paid
 #print axioms Tests.charge_cycle
+#print axioms Tests.through_sum
+#print axioms Tests.mean_double
+#print axioms Tests.cheap
+#print axioms Tests.bound_inc
+#print axioms Tests.Frame.marginals
+#print axioms Tests.Frame.next_failure
+#print axioms Tests.Frame.prev_failure
+#print axioms Tests.Frame.traffic
+#print axioms Tests.Frame.cheap
+#print axioms Tests.translated_route
+#print axioms Tests.profile_traffic

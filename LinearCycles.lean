@@ -15,3 +15,4 @@ public import LinearCycles.LocalPayment
 public import LinearCycles.FixedCover
 public import LinearCycles.TestIndex
 public import LinearCycles.ChargeCycle
+public import LinearCycles.SymmetricRoute
