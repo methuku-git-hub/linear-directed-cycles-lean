@@ -72,3 +72,13 @@ open LinearCycles
 #print axioms Tour.short_tour
 #print axioms Tour.two_color
 #print axioms Tour.incident_cycle
+#print axioms Law.condition_bound
+#print axioms Law.cost_choice
+#print axioms Record.choose_draws
+#print axioms Record.marking
+#print axioms Record.sample_code
+#print axioms Record.nearby
+#print axioms Record.local_code
+#print axioms Kernel.cut_input
+#print axioms Kernel.minority_local
+#print axioms Kernel.encode_region

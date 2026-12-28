@@ -11,3 +11,4 @@ public import LinearCycles.FixedCenters
 public import LinearCycles.FixedNetwork
 public import LinearCycles.Routing
 public import LinearCycles.Incident
+public import LinearCycles.LocalPayment
