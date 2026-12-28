@@ -214,3 +214,14 @@ open LinearCycles
 #print axioms Intervals.Model.Framed.suffix
 #print axioms Intervals.Model.prior_atom
 #print axioms Intervals.Model.atom
+#print axioms Intervals.Model.LastSlot.col
+#print axioms Intervals.Model.gap_bound
+#print axioms Intervals.Model.geometric_pair
+#print axioms Intervals.gap_continuous
+#print axioms Intervals.Model.Layout.budget
+#print axioms Intervals.Model.prior_cap
+#print axioms Intervals.Model.degree_limit
+#print axioms Intervals.Model.Ready.advance
+#print axioms Intervals.Model.Ready.positive
+#print axioms Intervals.Model.prior_mean
+#print axioms Intervals.Model.Ready.order_square

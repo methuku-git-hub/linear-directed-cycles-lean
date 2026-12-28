@@ -27,3 +27,4 @@ public import LinearCycles.StopRows
 public import LinearCycles.UntilStop
 public import LinearCycles.SpacingBudget
 public import LinearCycles.TagAtoms
+public import LinearCycles.ForcedLength
