@@ -52,3 +52,4 @@ public import LinearCycles.ShortExterior
 public import LinearCycles.ConditionalDistance
 public import LinearCycles.NeighborhoodMoment
 public import LinearCycles.CoreOverlap
+public import LinearCycles.OverlapMoments
