@@ -82,3 +82,12 @@ open LinearCycles
 #print axioms Kernel.cut_input
 #print axioms Kernel.minority_local
 #print axioms Kernel.encode_region
+#print axioms Region.agree
+#print axioms Region.recovers_side
+#print axioms Region.partition
+#print axioms Region.label_cost
+#print axioms Kernel.cover
+#print axioms Region.spell
+#print axioms Region.count_exp
+#print axioms Kernel.counted
+#print axioms fixed_cover
