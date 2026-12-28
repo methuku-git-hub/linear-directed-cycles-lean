@@ -24,3 +24,5 @@ public import LinearCycles.SlotWeights
 public import LinearCycles.Screen
 public import LinearCycles.SlotReach
 public import LinearCycles.StopRows
+public import LinearCycles.UntilStop
+public import LinearCycles.SpacingBudget
