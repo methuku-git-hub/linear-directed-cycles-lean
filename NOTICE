@@ -1,0 +1,13 @@
+A linear bound for directed cycles in vertex-transitive digraphs
+Lean development directed by Abhishek Methuku
+
+Mathematical work by Bowen Li and Abhishek Methuku.
+The Lean source and verification tools in this repository were produced
+with OpenAI Codex under Abhishek Methuku's direction. They follow the
+Apache-2.0 licensing of the earlier Lean project. This does not license
+the source manuscript or alter the rights in any cited work.
+
+The dependency Nearly linear directed cycles in vertex-transitive
+digraphs, Copyright 2026 Abhishek Methuku, is licensed under Apache-2.0.
+It is fetched at the revision in lake-manifest.json. Its original NOTICE
+and all dependency notices continue to apply.

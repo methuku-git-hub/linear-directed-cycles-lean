@@ -1,0 +1,6 @@
+{
+  "challenge_module": "CycleGap.Challenge",
+  "solution_module": "CycleGap.Solution",
+  "theorem_names": ["CycleGap.perimeter"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

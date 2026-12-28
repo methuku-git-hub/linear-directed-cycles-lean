@@ -1,0 +1,64 @@
+# A linear bound for directed cycles in vertex-transitive digraphs
+
+**Bowen Li and Abhishek Methuku** · Lean 4
+
+[Statement of Theorem 1.1](CycleGap/Challenge.lean) · [Proof](CycleGap/Solution.lean) · [Scope of the lower-bound work](#theorem-12) · [Build and check](#build-and-check)
+
+This repository proves **Theorem 1.1 in full**. The proof of **Theorem 1.2 remains incomplete**. The comparison target is `CycleGap.perimeter`. It covers both constructions and the path bound. The repository makes no claim of an official Palomar verification or registration for this version.
+
+## Theorem 1.1
+
+The perimeter gap is the number of vertices omitted by a longest directed cycle. All the graphs below are finite, loopless, connected after forgetting arc orientations, and vertex-transitive. A directed cycle has distinct vertices and includes its closing arc. Digons count. A simple directed path may start and end anywhere.
+
+| Order | Range | Perimeter gap | Additional properties |
+| --- | --- | --- | --- |
+| $12m$ | $m\ge 1$ | At least $m$ | Every cycle length is divisible by $m$ |
+| $6m^2$ | Even $m\ge 2$ | Exactly $m^2$ | Two-generator Cayley digraph |
+| $6m^2$ | Odd $m\ge 3$ | Exactly $m^2-3$ | Two-generator Cayley digraph |
+
+In both Cayley rows every simple directed path has at most $5m^2+20m$ **vertices**. Breaking a cycle gives the lower bound $5m^2$ on the maximum number of path vertices. Thus the number missed by a longest path is between $m^2-20m$ and $m^2$, and the missed fraction tends to $1/6$. The finite inequalities and the unboundedness assertion are in [Examples.lean](LinearCycles/Examples.lean).
+
+### Proof guide
+
+* [Layered](LinearCycles/Layered.lean) and [Perimeter](LinearCycles/Perimeter.lean) encode the twelve states of a layer by a Klein four-group element and a label. A phase constraint forces divisibility of cycle lengths. A permutation following the arcs is even, whereas a spanning cycle would be odd.
+* [Honeycomb](LinearCycles/Honeycomb.lean) replaces each node of the toroidal hexagonal graph by a directed triangle. One of the two moves is reversible. An automorphism fixing one vertex fixes both its successors, and hence the entire graph. [TwoGenerators](LinearCycles/TwoGenerators.lean) identifies the vertices with a group by evaluation. The proof gives **right multiplication** by two distinct nonidentity elements and proves that their monoid closure is the full group.
+* [Projection](LinearCycles/Projection.lean) expresses twice the directed cycle length as five times the polygon length plus its signed turn sum. Short cycles are handled separately. [Ray](LinearCycles/Ray.lean), [Chords](LinearCycles/Chords.lean), [Winding](LinearCycles/Winding.lean) and [Lift](LinearCycles/Lift.lean) use an integer embedding. Signed crossings of a ray cancel around elementary chord squares. Telescoping gives zero total turn for nonzero displacement and absolute turn sum at most six in the closed case.
+* [HoneycombTour](LinearCycles/HoneycombTour.lean) constructs disjoint five-vertex blocks for every $m$. For even $m$, a longer cycle would give a zero-displacement Hamiltonian polygon. Its two alternating matchings have equal displacement. [MatchingSign](LinearCycles/MatchingSign.lean) determines their signs by ordering moving sites on each coordinate-sum level. Equal signs contradict the sign of a full cycle in [EvenCase](LinearCycles/EvenCase.lean).
+* For odd $m$, [Parents](LinearCycles/Parents.lean) and [FaceTree](LinearCycles/FaceTree.lean) order selected hexagons so each after the first meets the earlier faces along a single side. [Boundary](LinearCycles/Boundary.lean) replaces that side by five sides. The four new turns contribute four, while the old endpoints can lose at most four together. [OddCase](LinearCycles/OddCase.lean) expands the resulting boundary to a cycle of length $5m^2+3$.
+* [PathVisits](LinearCycles/PathVisits.lean) sets aside the two end visits to triangles. [Return](LinearCycles/Return.lean) closes the projected route with at most $2m+1$ edges. [RouteTurns](LinearCycles/RouteTurns.lean) charges the turn bound for a closed walk to edges on which an integer height fails to increase.
+
+## Theorem 1.2
+
+The target is a single real $\delta>0$ working for every order $n\ge 2$ and every connected vertex-transitive digraph of that order. The following are proved independently of the unfinished steps.
+
+| File | Proved statement |
+| --- | --- |
+| [SmallGrowth](LinearCycles/SmallGrowth.lean) | For an absolute $\epsilon>0$ and every sufficiently large fixed $s$, an underlying ball of size at most $\epsilon s^3$ implies a cycle of length at least $\delta_s n$ for some $\delta_s>0$ independent of the graph. |
+| [FixedScale](LinearCycles/FixedScale.lean) | A finite reduction using two growth estimates. At arbitrarily large fixed scales there is a linear cycle, a large forward ball, or a specified violation of the slow-step inequality. |
+| [SlowKernel](LinearCycles/SlowKernel.lean) | In the last alternative, a uniform forward-ball kernel passes the row and conditional middle-vertex estimates. |
+| [Marks](LinearCycles/Marks.lean) | Simultaneous marked trimming and an explicit positive cycle fraction when the requisite cyclic walks and mark counts are available. |
+
+The small-growth proof uses the earlier proved finite tripling structure theorem, a central commutator count and lifting from free abelian actions. It introduces no structural axiom. The walk construction is missing in general. In particular the sparse tour, simultaneous reservations and iterative disjoint selection needed for the large-growth argument have not been established here. None of these assertions is assumed by the proof of Theorem 1.1.
+
+## Build and check
+
+Use Lean 4.35.0 and the committed Lake manifest. The pinned [earlier Lean project](https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/tree/16f43c7731a2d973e989c5e9006b62088dd3068d/directed-cycles-lean) supplies the graph definitions and existing library results. The [earlier Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-10-27-000007&version=1) concerns the near-linear theorem only.
+
+```sh
+lake exe cache get
+lake build LinearCycles CycleGap.Solution
+lake env lean Audit.lean
+sh scripts/check.sh --fresh
+```
+
+The last command also builds the separate comparison statement. Its one deliberate placeholder is confined to `CycleGap/Challenge.lean`. The proof tree has no placeholders or additional axioms. The audit checks that each listed declaration depends only on `propext`, `Classical.choice` and `Quot.sound`. Fresh replay may take several minutes.
+
+On Linux with Bubblewrap and working namespaces, run the [Comparator configuration](comparator.json) with the pinned toolchain.
+
+```sh
+lake comparator --config comparator.json
+```
+
+The Challenge imports Mathlib alone. The two modules have distinct names under `CycleGap` to avoid collisions with the pinned dependency. [Metadata](formalization.yaml) records provenance and scope. The mathematical manuscript is not part of this repository.
+
+The Lean development was produced with OpenAI Codex under Abhishek Methuku’s direction. The software is licensed under [Apache-2.0](LICENSE).

@@ -1,0 +1,19 @@
+module
+import LinearCycles
+import CycleGap.Solution
+
+open LinearCycles
+#print axioms CycleGap.perimeter
+#print axioms perimeter_layered
+#print axioms perimeter_cayley
+#print axioms Honeycomb.Polygon.turn_bound
+#print axioms Honeycomb.even_exact
+#print axioms Honeycomb.odd_exact
+#print axioms Honeycomb.path_vertices
+#print axioms path_deficit
+#print axioms path_misses_unbounded
+#print axioms small_growth
+#print axioms trim_marked
+#print axioms retain_fraction
+#print axioms fixed_scale
+#print axioms slow_kernel
