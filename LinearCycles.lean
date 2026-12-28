@@ -20,3 +20,6 @@ public import LinearCycles.LargeForward
 public import LinearCycles.TwoSided
 public import LinearCycles.CutSmooth
 public import LinearCycles.UnboundedScales
+public import LinearCycles.SlotWeights
+public import LinearCycles.Screen
+public import LinearCycles.SlotReach

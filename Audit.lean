@@ -168,3 +168,13 @@ open LinearCycles
 #print axioms WalkScale.order
 #print axioms walk_scale_cycle
 #print axioms unbounded_scales
+#print axioms Geometry.Light.triangle
+#print axioms Geometry.best_symm
+#print axioms Geometry.continuous_slots
+#print axioms Geometry.best_invariant
+#print axioms Geometry.near_size
+#print axioms Geometry.near_reach
+#print axioms Geometry.price_cheap
+#print axioms Geometry.raw_pair
+#print axioms Restriction.screen_score
+#print axioms Restriction.screen_continuous
