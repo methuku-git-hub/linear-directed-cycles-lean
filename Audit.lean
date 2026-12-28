@@ -100,3 +100,12 @@ open LinearCycles
 #print axioms Allocation.list_prob
 #print axioms Allocation.sample_lists
 #print axioms Tests.index_count
+#print axioms Tests.simultaneous_lists
+#print axioms Tests.checked_cut
+#print axioms Tests.sample_network
+#print axioms Tests.balance_input
+#print axioms Tests.cycle_at_scale
+#print axioms Tests.paid_tour
+#print axioms Tests.charge_depends
+#print axioms Tests.light_paid
+#print axioms Tests.charge_cycle
