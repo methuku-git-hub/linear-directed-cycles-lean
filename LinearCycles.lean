@@ -63,3 +63,7 @@ public import LinearCycles.ConditionalBonus
 public import LinearCycles.RootRestore
 public import LinearCycles.WeightedSets
 public import LinearCycles.TurnTest
+public import LinearCycles.PathBlend
+public import LinearCycles.TurnSteps
+public import LinearCycles.PoolPositive
+public import LinearCycles.SeedTraffic
