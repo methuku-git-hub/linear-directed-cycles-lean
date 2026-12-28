@@ -45,3 +45,4 @@ public import LinearCycles.TaxRow
 public import LinearCycles.RotatedRisk
 public import LinearCycles.JoinUse
 public import LinearCycles.NestedRoot
+public import LinearCycles.EarlyKernel
