@@ -7,3 +7,4 @@ public import LinearCycles.HitMass
 public import LinearCycles.Consequence
 public import LinearCycles.Deficit
 public import LinearCycles.Variance
+public import LinearCycles.FixedCenters

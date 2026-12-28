@@ -40,3 +40,14 @@ open LinearCycles
 #print axioms Comparison.round_bound
 #print axioms Comparison.keep_invariant
 #print axioms Comparison.distant
+#print axioms Kernel.cheap_representation
+#print axioms Kernel.Q_middle
+#print axioms Kernel.Prune.prune
+#print axioms Kernel.Prune.center_triples
+#print axioms Law.local_choice
+#print axioms Law.simultaneous
+#print axioms Law.sample
+#print axioms local_sample
+#print axioms Kernel.sample_centers
+#print axioms centers_at_scale
+#print axioms fixed_centers
