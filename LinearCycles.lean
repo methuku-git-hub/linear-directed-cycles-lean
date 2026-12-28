@@ -46,3 +46,5 @@ public import LinearCycles.RotatedRisk
 public import LinearCycles.JoinUse
 public import LinearCycles.NestedRoot
 public import LinearCycles.EarlyKernel
+public import LinearCycles.DiffuseAlternative
+public import LinearCycles.LogarithmicBound
