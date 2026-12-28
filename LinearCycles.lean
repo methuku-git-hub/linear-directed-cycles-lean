@@ -13,3 +13,4 @@ public import LinearCycles.Routing
 public import LinearCycles.Incident
 public import LinearCycles.LocalPayment
 public import LinearCycles.FixedCover
+public import LinearCycles.TestIndex

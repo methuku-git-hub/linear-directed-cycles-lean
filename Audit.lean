@@ -91,3 +91,12 @@ open LinearCycles
 #print axioms Region.count_exp
 #print axioms Kernel.counted
 #print axioms fixed_cover
+#print axioms Allocation.moment_mean
+#print axioms Allocation.delete
+#print axioms Allocation.risk_local
+#print axioms Allocation.deletion_bound
+#print axioms Law.choice_by_size
+#print axioms Allocation.concentration
+#print axioms Allocation.list_prob
+#print axioms Allocation.sample_lists
+#print axioms Tests.index_count
