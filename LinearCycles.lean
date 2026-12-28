@@ -33,3 +33,5 @@ public import LinearCycles.SelectedScale
 public import LinearCycles.MetricLocality
 public import LinearCycles.CutKernel
 public import LinearCycles.TrialKernel
+public import LinearCycles.BlockCount
+public import LinearCycles.CutMass

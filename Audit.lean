@@ -276,3 +276,17 @@ open LinearCycles
 #print axioms Pieces.entries
 #print axioms Pieces.Selected.tail_atom
 #print axioms Pieces.Trial.kernel
+#print axioms Intervals.count_moment
+#print axioms Intervals.adaptive_count
+#print axioms Pieces.Selected.cut_visits
+#print axioms Pieces.Selected.block_count
+#print axioms Intervals.Model.surge_sum
+#print axioms Intervals.Model.normal_ratio
+#print axioms Intervals.Model.final_ratio
+#print axioms Pieces.smaller_tax
+#print axioms Pieces.Selected.anchor_start
+#print axioms Pieces.Selected.anchor_step
+#print axioms Pieces.Selected.irregular_bound
+#print axioms Pieces.Selected.exception
+#print axioms Pieces.Selected.normalizer_lb
+#print axioms Pieces.Selected.variation_bound
