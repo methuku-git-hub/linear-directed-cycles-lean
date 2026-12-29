@@ -33,9 +33,12 @@ assert target(challenge) == target(solution)
 out = subprocess.run(['lake','env','lean','Audit.lean'], cwd=root, check=True,
                      text=True,stdout=subprocess.PIPE).stdout
 print(out, end='')
-rows = re.findall(r"^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)$",
+rows = re.findall(r"^'(\S+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)$",
                   out, re.M)
-assert len(rows) == (root / 'Audit.lean').read_text().count('#print axioms ')
+requests = re.findall(r'^#print axioms (\S+)$', (root / 'Audit.lean').read_text(), re.M)
+assert len(rows) == len(requests) == (root / 'Audit.lean').read_text().count('#print axioms ')
+for requested, (actual, _) in zip(requests, rows):
+    assert actual in (requested, 'LinearCycles.' + requested), (requested, actual)
 assert 'CycleGap.perimeter' in dict(rows)
 for name, axioms in rows:
     assert {item.strip() for item in axioms.split(',') if item.strip()} <= expected, name
