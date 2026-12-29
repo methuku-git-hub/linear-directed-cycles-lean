@@ -104,3 +104,4 @@ public import LinearCycles.PrincipalState
 public import LinearCycles.OpeningState
 public import LinearCycles.RoundDirect
 public import LinearCycles.EstimateMean
+public import LinearCycles.RoundBudget
