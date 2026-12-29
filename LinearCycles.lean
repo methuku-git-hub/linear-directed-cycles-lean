@@ -74,3 +74,4 @@ public import LinearCycles.ItineraryProduct
 public import LinearCycles.RecordedAlternative
 public import LinearCycles.NetworkPair
 public import LinearCycles.NetworkLoad
+public import LinearCycles.TurnSurvivors
