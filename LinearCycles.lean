@@ -107,3 +107,4 @@ public import LinearCycles.EstimateMean
 public import LinearCycles.RoundBudget
 public import LinearCycles.NextRound
 public import LinearCycles.CostTails
+public import LinearCycles.SelectionTheorem
