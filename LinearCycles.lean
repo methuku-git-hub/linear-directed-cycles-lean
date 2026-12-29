@@ -76,3 +76,4 @@ public import LinearCycles.NetworkPair
 public import LinearCycles.NetworkLoad
 public import LinearCycles.TurnSurvivors
 public import LinearCycles.SampledAlternative
+public import LinearCycles.SampleWiring
