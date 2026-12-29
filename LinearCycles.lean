@@ -96,3 +96,4 @@ public import LinearCycles.GoodProposals
 public import LinearCycles.ComparisonScale
 public import LinearCycles.OmittedHits
 public import LinearCycles.CenteredTail
+public import LinearCycles.StatisticMovement
