@@ -37,5 +37,5 @@ rows = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",out)
 assert len(rows) == (root / 'Audit.lean').read_text().count('#print axioms ')
 assert 'CycleGap.perimeter' in dict(rows)
 for name, axioms in rows:
-    assert set(axioms.split(', ')) <= expected, name
+    assert {item.strip() for item in axioms.split(',')} <= expected, name
 print('Passed source and axiom checks for',len(rows),'declarations.')

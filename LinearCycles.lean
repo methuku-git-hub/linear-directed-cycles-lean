@@ -85,3 +85,4 @@ public import LinearCycles.CoreComparison
 public import LinearCycles.TwiceRoot
 public import LinearCycles.SecondChoice
 public import LinearCycles.LaterTests
+public import LinearCycles.PairedAlternative
