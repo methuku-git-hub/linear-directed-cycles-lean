@@ -88,3 +88,4 @@ public import LinearCycles.LaterTests
 public import LinearCycles.PairedAlternative
 public import LinearCycles.WeightedAlternative
 public import LinearCycles.ReturnAlternative
+public import LinearCycles.PackingAlternative

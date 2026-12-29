@@ -33,9 +33,10 @@ assert target(challenge) == target(solution)
 out = subprocess.run(['lake','env','lean','Audit.lean'], cwd=root, check=True,
                      text=True,stdout=subprocess.PIPE).stdout
 print(out, end='')
-rows = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",out)
+rows = re.findall(r"^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)$",
+                  out, re.M)
 assert len(rows) == (root / 'Audit.lean').read_text().count('#print axioms ')
 assert 'CycleGap.perimeter' in dict(rows)
 for name, axioms in rows:
-    assert {item.strip() for item in axioms.split(',')} <= expected, name
+    assert {item.strip() for item in axioms.split(',') if item.strip()} <= expected, name
 print('Passed source and axiom checks for',len(rows),'declarations.')
