@@ -4,10 +4,10 @@ The two declarations in [comparator.json](comparator.json) are `CycleGap.linear`
 
 ## Checks
 
-The local toolchain was Lean 4.35.0 on macOS arm64, Lean commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The pinned Mathlib revision is `56a005855ea17e0b0958f73ec801ae140b0a1679`. The ten local dependency revisions matched [lake-manifest.json](lake-manifest.json).
+The local toolchain was Lean 4.35.0 on macOS arm64, Lean commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The pinned Mathlib revision is `56a005855ea17e0b0958f73ec801ae140b0a1679`. The [Lake manifest](lake-manifest.json) pins nine Git dependencies. The 1,049 required modules of DirectedCycles are included as source files. Each matches the Git blob at [the pinned earlier revision](https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/tree/16f43c7731a2d973e989c5e9006b62088dd3068d/directed-cycles-lean/DirectedCycles).
 
 * The build compiled both targets and the library. Each of the two statements in the Challenge intentionally generates a placeholder warning. The proof modules are independent of the Challenge.
-* [Audit.lean](Audit.lean) reports axiom dependencies of 2,455 named declarations, including both exported theorems. [CheckLibrary.lean](scripts/CheckLibrary.lean) also checks 15,920 declarations in 1,381 project modules including generated and private declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The two audits overlap.
+* [Audit.lean](Audit.lean) reports axiom dependencies of 2,455 named declarations, including both exported theorems. [CheckLibrary.lean](scripts/CheckLibrary.lean) checks the 1,381 project modules and the 1,049 imported modules, including generated and private declarations. It prints the declaration and theorem counts for the whole set. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The two audits overlap.
 * Fresh replay of `CycleGap.Solution` and its imports passed in an empty Lean environment.
 * Local Comparator matched both exported statements and checked their axiom dependencies. Lean, con-ron and NanoDa accepted the solution export. The con-ron run reported 75,746 declarations accepted in verified mode. Its count includes dependencies of the comparison targets. It counts a different set from either project audit.
 * The local comparison used pre-exported files with Comparator's sandbox disabled. This machine lacks the Linux Bubblewrap sandbox. This check does not authenticate a remote commit or establish a Palomar verification, review or registration.
@@ -31,7 +31,7 @@ lake comparator --config comparator.json
 
 ## Local export record
 
-The following hashes identify the files used in the local comparison. Export hashes can depend on the exact exporter, order of targets and build environment.
+The following hashes identify the files used in the local comparison. This comparison originally ran with DirectedCycles fetched at the pinned revision. Packaging those same modules locally leaves the two target files and comparison configuration unchanged. Export hashes can depend on the exact exporter, order of targets and build environment.
 
 | File | SHA-256 |
 | --- | --- |
