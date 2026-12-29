@@ -90,3 +90,4 @@ public import LinearCycles.WeightedAlternative
 public import LinearCycles.ReturnAlternative
 public import LinearCycles.PackingAlternative
 public import LinearCycles.AcceptedLists
+public import LinearCycles.TrialBudget
