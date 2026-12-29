@@ -89,3 +89,4 @@ public import LinearCycles.PairedAlternative
 public import LinearCycles.WeightedAlternative
 public import LinearCycles.ReturnAlternative
 public import LinearCycles.PackingAlternative
+public import LinearCycles.AcceptedLists
