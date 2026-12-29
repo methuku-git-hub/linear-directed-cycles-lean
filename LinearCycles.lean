@@ -100,3 +100,4 @@ public import LinearCycles.StatisticMovement
 public import LinearCycles.InsertionMoment
 public import LinearCycles.ListListProduct
 public import LinearCycles.RoundEstimates
+public import LinearCycles.PrincipalState
