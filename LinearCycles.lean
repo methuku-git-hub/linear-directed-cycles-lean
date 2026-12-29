@@ -73,3 +73,4 @@ public import LinearCycles.SamplePartners
 public import LinearCycles.ItineraryProduct
 public import LinearCycles.RecordedAlternative
 public import LinearCycles.NetworkPair
+public import LinearCycles.NetworkLoad
