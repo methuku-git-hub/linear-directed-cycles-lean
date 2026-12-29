@@ -46,7 +46,10 @@ theorem first_with (F : Law.Family V (Outcome X s.turn.Ω))
   have hk : D.rank (2*n+4) :=
     Rules.discard_rank _ _ (G.rules_rank (turnCosts a h) D₂ n)
   refine ⟨x,R₀,⟨hx,uncrowded hd,G.passes_rows a h hx ho,
-    fun _ _ he => ((survives D.uses (color X)).mp he).1.2,fun _ hA => hu _ (hA.trans hj),?_⟩,hf'⟩
+    fun _ _ he => ((survives D.uses (color X)).mp he).1.2,fun _ hA => hu _ (hA.trans hj),?_,?_⟩,hf'⟩
+  · intro d
+    simpa only [remain,sdiff_empty,R₀,weight] using deletions_checked G.rates d D (hl.scales G.scales)
+      (G.frame.intensity G.rates) hk hb hw G.permitted_empty
   exact fun Y hy => deletions_sampled G.rates D (hl.scales G.scales)
     (G.weighted hc hξ hl) G.frame.small (G.cover hξ hl)
     (G.frame.intensity G.rates) hk hb hw hy

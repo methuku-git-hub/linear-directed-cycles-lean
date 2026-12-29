@@ -980,3 +980,14 @@ open LinearCycles
 #print axioms Pieces.Selection.Network.eligible_site
 #print axioms Pieces.Selection.Network.offer_incidence
 #print axioms Pieces.Selection.Network.remove_offers
+#print axioms Cascade.rooted_part
+#print axioms Cascade.rooted_choose
+#print axioms Cascade.Rooted.near
+#print axioms Cascade.stop
+#print axioms Cascade.Local.advance
+#print axioms Cascade.Local.clean
+#print axioms Cascade.clean_stable
+#print axioms Cascade.alarm_of_paid
+#print axioms Cascade.clean_exists
+#print axioms Cascade.clean_size
+#print axioms Cascade.many_retained

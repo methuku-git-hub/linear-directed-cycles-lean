@@ -44,6 +44,8 @@ structure FirstDraw (D₂ n : ℕ) (x : Draw X s.turn.Ω) (R₀ : Bool → Finse
   rows : ∀ j v, ¬ G.overloaded c j v x
   colored : ∀ d, ∀ j ∈ R₀ d, color X d j (choices x j)
   accepted : ∀ A ⊆ unionArcs R₀, G.Accepted c D₂ n x A
+  checked : ∀ d, Checked X (s.size^4) (slots s) (height s.size) (massScale γ₀ s.size)
+    (arcRate γ₀ s.size) G.Z G.weight G.decode (indicator (R₀ d))
   robust : ∀ Y, G.permitted Y →
     Sampled G.Z G.weight (massScale γ₀ s.size) (arcRate γ₀ s.size) (fun d => R₀ d \ Y)
 

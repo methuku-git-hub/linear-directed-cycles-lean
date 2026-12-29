@@ -78,3 +78,4 @@ public import LinearCycles.TurnSurvivors
 public import LinearCycles.SampledAlternative
 public import LinearCycles.SampleWiring
 public import LinearCycles.BidAllocation
+public import LinearCycles.CleanExists
