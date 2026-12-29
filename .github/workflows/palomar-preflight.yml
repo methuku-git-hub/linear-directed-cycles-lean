@@ -1,0 +1,17 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches: [palomar-preflight-d76077e9]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: methuku-git-hub/linear-directed-cycles-lean
+      commit: 'd76077e9d3d5914687ef7810d58d226ab557db52'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: 'directed1201'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
