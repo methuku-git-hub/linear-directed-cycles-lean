@@ -99,3 +99,4 @@ public import LinearCycles.CenteredTail
 public import LinearCycles.StatisticMovement
 public import LinearCycles.InsertionMoment
 public import LinearCycles.ListListProduct
+public import LinearCycles.RoundEstimates
