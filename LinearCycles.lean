@@ -94,3 +94,4 @@ public import LinearCycles.TrialBudget
 public import LinearCycles.EndEstimates
 public import LinearCycles.GoodProposals
 public import LinearCycles.ComparisonScale
+public import LinearCycles.OmittedHits
