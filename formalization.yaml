@@ -2,9 +2,13 @@ version: "v0.4"
 project:
   name: "A linear bound for directed cycles in vertex-transitive digraphs"
   description: |-
-    A digraph is vertex-transitive if its symmetries can take any vertex to any other while preserving the directed edges. How long a directed cycle must a connected vertex-transitive digraph on $n$ vertices contain? We prove a lower bound of $\delta n$ for $n\ge 2$ and an absolute constant $\delta>0$. This improves the bound of order $n^{1/3}$ of Bucić, Hendrey, Mohar, Steiner and Yepremyan and gives the same order of magnitude as in undirected graphs.
+    This project formalises Theorems 1.1 and 1.2 of Bowen Li and Abhishek Methuku unconditionally in Lean 4. Theorem 1.1 gives both upper-bound constructions, including the exact gaps and the path bound for the two-generator Cayley digraphs. Theorem 1.2 gives the uniform linear lower bound for all connected vertex-transitive digraphs on at least two vertices.
 
-    In the other direction, Bucić et al. answered a question of Alspach by constructing examples in which a longest cycle misses a number of vertices growing at least logarithmically with $n$. For infinitely many $n$ we construct examples in which a longest directed cycle misses exactly $n/6$ vertices and the proportion missed by a longest directed path also tends to $1/6$. The vertices form a finite group and the two arcs out of each vertex correspond to right multiplication by two fixed elements. Together our results settle two conjectures of Bucić et al.
+    The search for Hamiltonian cycles in vertex-transitive graphs and digraphs is a classical problem at the interface of graph theory and group theory. In the undirected setting, this goes back to the well-known conjectures of Lovász and Thomassen concerning Hamiltonian paths and cycles in connected vertex-transitive graphs. Dating back to Rankin’s 1946 work, the directed analogue has an even longer history, linking the search for long cycles to classical group-rearrangement problems.
+
+    Trotter and Erdős showed in 1978 that connected vertex-transitive digraphs need not be Hamiltonian. In light of this result, Alspach asked in 1981 whether there exist connected vertex-transitive digraphs whose longest directed cycle misses arbitrarily many vertices. This question was only recently resolved by Bucić, Hendrey, Mohar, Steiner and Yepremyan, who constructed connected vertex-transitive digraphs on $n$ vertices whose longest directed cycle omits at least $(1-o(1))\log n$ vertices. They conjectured that the number of omitted vertices can grow linearly with $n$, remarking that it would already be interesting to improve their logarithmic lower bound to a polynomial bound. In this paper, we confirm their conjecture in a strong form by constructing infinitely many connected vertex-transitive digraphs on $n$ vertices whose longest directed cycle omits exactly $n/6$ vertices. In fact, our examples are Cayley digraphs with two generators in which a longest directed path also omits $(1+o(1))n/6$ vertices, answering a further question of Bucić et al.
+
+    In the same work, Bucić, Hendrey, Mohar, Steiner and Yepremyan also proved that every connected vertex-transitive digraph on $n\ge 2$ vertices contains a directed cycle of length $\Omega(n^{1/3})$, giving the first lower bound for this problem that grows with $n$. We improve this to $\Omega(n)$, confirming a second conjecture of Bucić et al. and matching the order of the recent bound of Ma and Zhao for undirected vertex-transitive graphs.
   authors: ["Abhishek Methuku"]
   responsible_maintainers: ["Abhishek Methuku"]
   license: "Apache-2.0"
@@ -16,11 +20,13 @@ sources:
     authors: ["Bowen Li", "Abhishek Methuku"]
     type: "paper"
     relationship: "formalizes"
-    id: "December 2026 manuscript, Theorems 1.1 and 1.2"
+    id: "December 2026 manuscript, SHA-256 8958b606f3aa4edf1e7011290e6b03a12d25fdc01d12eccd1817fc2b742f98f2"
+    location: "Theorems 1.1 (both parts) and 1.2"
     note: >-
       The revised manuscript is intended to replace arXiv:2607.05807v2.
-      Both theorems are stated in full in the Challenge. The revised
-      manuscript was available for the formalisation and is outside the repository.
+      The abstract adapts the authors’ arXiv v2 text to the new results.
+      The comparison statements follow the revised manuscript. The
+      manuscript itself is outside this repository.
   - title: "Long Directed Cycles in Vertex-Transitive Digraphs"
     authors: ["Bowen Li", "Abhishek Methuku"]
     type: "paper"
@@ -40,17 +46,23 @@ sources:
       The revised paper improves both bounds of Bucić et al. and resolves
       their Conjectures 4.1 and 4.2.
 related_formalizations:
-  - title: "Nearly linear directed cycles in vertex-transitive digraphs"
+  - id: "PALOMAR-2026-10-27-000007 v1"
+    relationship: "builds-on"
+    title: "Nearly linear directed cycles in vertex-transitive digraphs"
     location: "https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/tree/16f43c7731a2d973e989c5e9006b62088dd3068d/directed-cycles-lean"
     note: >-
-      The new project extends the earlier near-linear work, pinned as a Lean
-      dependency for the graph definitions, cycle assembly and structural results.
-      PALOMAR-2026-10-27-000007 v1 concerns that earlier theorem only.
+      The earlier near-linear theorem has a separate registration. This
+      project uses the graph definitions, cycle assembly and proved structural
+      results in the library pinned at 16f43c7731a2d973e989c5e9006b62088dd3068d.
 status:
   scope: >-
-    Theorems 1.1 and 1.2 are both proved unconditionally. CycleGap.linear gives
-    the uniform linear lower bound. CycleGap.perimeter gives both upper-bound
-    constructions, the exact Cayley gaps and the path bound.
+    Both bounds are proved unconditionally. CycleGap.perimeter (Theorem 1.1)
+    gives examples of order 12m with gap at least m for every m ≥ 1, and
+    two-generator Cayley digraphs of order 6m² for every m ≥ 2 with gap
+    exactly m² for even m and m² − 3 for odd m. Every directed path in
+    the latter has at most 5m² + 20m vertices. CycleGap.linear (Theorem 1.2)
+    supplies a single real δ > 0 for which every connected vertex-transitive
+    digraph on n ≥ 2 vertices has a directed cycle of length at least δn.
     The library proofs of the corollaries are included in the build and axiom
     audit, outside the two comparison targets. See README.md and PROOF_GUIDE.md.
   sorry_count: 0
