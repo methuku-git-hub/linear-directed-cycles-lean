@@ -87,3 +87,4 @@ public import LinearCycles.SecondChoice
 public import LinearCycles.LaterTests
 public import LinearCycles.PairedAlternative
 public import LinearCycles.WeightedAlternative
+public import LinearCycles.ReturnAlternative

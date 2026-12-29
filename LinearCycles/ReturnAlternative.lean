@@ -1,0 +1,54 @@
+module
+
+public import LinearCycles.ReturnTurns
+
+/-! An auxiliary tour with few adjacent pairs of high return cost. Any chosen scale threshold can be imposed before finding the cycle constant. -/
+
+@[expose] public section
+noncomputable section
+namespace LinearCycles.Pieces
+open DirectedCycles Finset Kernel Subdivision Intervals
+open scoped Classical
+
+variable {V T : Type} [Fintype V] [Fintype T] {X : Digraph V} {e : V} {q : Edge X → ℝ} {r : ℕ}
+
+open Real Filter Sampling Guards
+
+theorem return_alternative :
+    ∃ γ : ℝ, 0 < γ ∧ ∃ ε : ℝ, ∃ U : ℕ, ∀ u ≥ U, ∀ M ω : ℝ, 0 ≤ M → 0 < ω → ω ≤ 1 →
+      ∃ t : ℝ, ∃ ht' : MomentRate (1/10^100) M ω u (10^6) t, 0 < Selection.momentSlope ω t ∧
+      ∀ (J₀ d D₂ F₀ : ℕ), Exponents J₀ d D₂ F₀ → ∀ c₀ : ℝ, 0 < c₀ →
+      ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧ ∀ γ₀ : ℝ, 0 < γ₀ → γ₀ ≤ η → ∀ L : ℕ,
+      ∃ δ : ℝ, 0 < δ ∧ ∀ (V : Type) [Fintype V] (X : Digraph V) (e : V),
+        2 ≤ Nat.card V → Connected X → ∀ ht : VertexTransitive X,
+        (∃ c : Cycle X, δ * (Nat.card V:ℝ) ≤ c.length) ∨
+          ∃ s : Selection ht e (1/10^100) ε (10^6) (10^8) u, L < s.size ∧
+            (∀ a v, s.kernel a v ≤ exp (-(linearRate (1/10^100) (10^6) * s.size))) ∧
+            ∃ (G : s.Network γ γ₀ (1/10^40) (1/10^170)) (h : s.Setup γ γ₀ D₂ F₀) (hg : γ₀ ≤ 1),
+              Selection.Network.TourMargins s.size ∧
+                Selection.ReturnScale (1/10^100) (10^6) u D₂ s.size ∧
+                ∃ p : G.PairedTour h hg ht' d J₀ c₀, 4 ≤ p.size ∧ p.FewReturns ∧
+                  arcRate γ₀ s.size * Nat.card V / 4 ≤ (p.safe.card:ℝ) := by
+  obtain ⟨γ,hγ,ε,U,hU⟩ := weighted_alternative
+  refine ⟨γ,hγ,ε,U,?_⟩
+  intro u hu M ω hM hω hω'
+  obtain ⟨t,ht',hp,h⟩ := hU u hu M ω hM hω hω'
+  refine ⟨t,ht',hp,?_⟩
+  intro J₀ d D₂ F₀ he c₀ hc₀
+  obtain ⟨η,hη,hη',hr⟩ := h J₀ d D₂ F₀ he c₀ hc₀
+  refine ⟨η,hη,hη',?_⟩
+  intro γ₀ hg hle L
+  obtain ⟨N,hN⟩ := eventually_atTop.mp
+    (Selection.return_scale (by norm_num : (0:ℝ) < 1/10^100) (10^6) u D₂)
+  obtain ⟨δ,hδ,hh⟩ := hr γ₀ hg hle (max N L)
+  refine ⟨δ,hδ,?_⟩
+  intro V _ X e hn hc ht
+  rcases hh V X e hn hc ht with h|⟨s,hs,he',G,h,hg',hm,hw⟩
+  · exact Or.inl h
+  obtain ⟨p,h₄,hb⟩ := hw s.returnCost s.returnCost_nn
+  have h₁ := hN s.size (by omega)
+  have hf := p.few_returns h₁ hb
+  exact Or.inr ⟨s,by omega,he',G,h,hg',hm,h₁,p,h₄,hf,p.many_safe h₁.large hf⟩
+
+end LinearCycles.Pieces
+end
