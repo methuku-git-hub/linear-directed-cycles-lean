@@ -1,4 +1,5 @@
 """Supplementary source and axiom checks. Run after lake build."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -18,6 +19,20 @@ assert cfg['solution_module'] == 'CycleGap.Solution'
 library_check = root / 'scripts/CheckLibrary.lean'
 modules = {'CycleGap.Solution', 'LinearCycles'}
 modules.update('LinearCycles.' + path.stem for path in root.glob('LinearCycles/*.lean'))
+# The older library is a byte-for-byte snapshot of the modules imported
+# from the pinned release. The digest includes relative paths and contents.
+snapshot = hashlib.sha256()
+vendored = sorted((root / 'DirectedCycles').glob('*.lean'))
+assert len(vendored) == 1049
+for path in vendored:
+    rel = path.relative_to(root).as_posix()
+    data = path.read_bytes()
+    assert not path.is_symlink() and data.startswith(b'module\n')
+    assert len(data.splitlines()) <= 10000
+    snapshot.update(rel.encode() + b'\0' + hashlib.sha256(data).digest())
+    modules.add('DirectedCycles.' + path.stem)
+assert snapshot.hexdigest() == 'e5582bd363fdf50c7e3ad7d2fb3dd452ef8e6a6d621493c930de5eacba93f66a'
+print('Matched all 1,049 imported modules to the pinned source digest.', flush=True)
 imports = re.findall(r'^import all (\S+)$', library_check.read_text(), re.M)
 assert sorted(imports) == sorted(modules)
 for path in [*root.glob('*.lean'), *root.glob('LinearCycles/*.lean'),

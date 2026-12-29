@@ -9,9 +9,9 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: methuku-git-hub/linear-directed-cycles-lean
-      commit: 'a75685336317e452e4f767c8c16a9795084c982c'
+      commit: '8d6d456231d640e651f1461d1d353448e1939d2b'
       pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
-      request_id: 'directed1202'
+      request_id: 'directed1203'
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

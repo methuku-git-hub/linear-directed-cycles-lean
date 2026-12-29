@@ -3,18 +3,6 @@
  "packagesDir": ".lake/packages",
  "packages": [
   {
-   "url": "https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs.git",
-   "type": "git",
-   "subDir": "directed-cycles-lean",
-   "scope": "",
-   "rev": "16f43c7731a2d973e989c5e9006b62088dd3068d",
-   "name": "directedCycles",
-   "manifestFile": "lake-manifest.json",
-   "inputRev": "16f43c7731a2d973e989c5e9006b62088dd3068d",
-   "inherited": false,
-   "configFile": "lakefile.lean"
-  },
-  {
    "url": "https://github.com/leanprover-community/mathlib4.git",
    "type": "git",
    "subDir": null,

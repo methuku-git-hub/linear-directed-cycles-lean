@@ -22,7 +22,7 @@ Let $c(X)$ be the number of vertices in a longest directed cycle of $X$. Through
 | Theorem 1.1, both parts | [CycleGap.perimeter](CycleGap/Challenge.lean#L43-L68) | [CycleGap.perimeter](CycleGap/Solution.lean#L49-L108) |
 | Theorem 1.2 | [CycleGap.linear](CycleGap/Challenge.lean#L30-L37) | [CycleGap.linear](CycleGap/Solution.lean#L27-L44) |
 
-The [Comparator configuration](comparator.json) selects precisely these two declarations. The Challenge states them using Mathlib alone. The proofs use the pinned library of the earlier project, including its proved structural results. Their only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+The [Comparator configuration](comparator.json) selects precisely these two declarations. The Challenge states them using Mathlib alone. The proofs use [the imported modules](DirectedCycles) of the earlier project, including its proved structural results. Their only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
 
 The library also proves that the [fraction missed by a longest path tends to $1/6$](LinearCycles/Deficit.lean#L43) in the Cayley examples. Further consequences are a [linear undirected cycle bound and a comparison of path and cycle lengths](LinearCycles/DirectedLinear.lean#L54). The local audit covers these consequences. The two numbered theorems are the targets for Palomar.
 
@@ -92,7 +92,7 @@ lake env lean Audit.lean
 sh scripts/check.sh --fresh
 ```
 
-The script rebuilds the targets, checks the source and comparison configuration, and verifies the axiom dependencies of the declarations in [Audit.lean](Audit.lean). It also checks every project library module and the Solution with [CheckLibrary.lean](scripts/CheckLibrary.lean), including private and generated declarations. The optional `--fresh` flag replays [CycleGap.Solution](CycleGap/Solution.lean) and all its imports, including the whole library, in a fresh Lean environment. This is a substantial build. Cache retrieval covers Mathlib. The pinned earlier project and this project may still require compilation.
+The script rebuilds the targets, checks the source and comparison configuration, and verifies the axiom dependencies of the declarations in [Audit.lean](Audit.lean). It also checks every project library module and the Solution with [CheckLibrary.lean](scripts/CheckLibrary.lean), including private and generated declarations. The optional `--fresh` flag replays [CycleGap.Solution](CycleGap/Solution.lean) and all its imports, including the whole library, in a fresh Lean environment. This is a substantial build. Cache retrieval covers Mathlib. The two local libraries, DirectedCycles and LinearCycles, are built from source.
 
 The two deliberate `sorry` placeholders are confined to the independent [Challenge](CycleGap/Challenge.lean), which imports Mathlib alone. The proof tree has no placeholders, additional axioms or native evaluation shortcuts. Both comparison targets use only `propext`, `Classical.choice` and `Quot.sound`. The Solution never imports the Challenge.
 
@@ -106,7 +106,7 @@ lake comparator --config comparator.json
 
 The [verification record](VERIFICATION.md) reports local checks. Official Palomar verification and registration are separate steps.
 
-The [earlier project](https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/tree/16f43c7731a2d973e989c5e9006b62088dd3068d/directed-cycles-lean) supplies the graph definitions and proved library results, including finite tripling structure and cycle assembly. The [October 2026 Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-10-27-000007&version=1) concerns the earlier near-linear theorem only.
+The [earlier project](https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/tree/16f43c7731a2d973e989c5e9006b62088dd3068d/directed-cycles-lean) supplies the graph definitions and proved library results, including finite tripling structure and cycle assembly. The [DirectedCycles](DirectedCycles) directory contains precisely the 1,049 Lean modules imported from that revision, copied without changes. The build reads them directly from this repository. The [source audit](scripts/audit.py) checks their combined digest and the [axiom audit](scripts/CheckLibrary.lean) includes their private declarations. The [October 2026 Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-10-27-000007&version=1) concerns the earlier near-linear theorem only.
 
 The mathematical source is the manuscript by Bowen Li and Abhishek Methuku, reviewed in December 2026. This repository formalizes the stated results. Some arguments and numerical constants differ from those in the manuscript. The formal checks apply to the Lean declarations and do not certify each line of the manuscript. The manuscript is outside this repository. No separate priority or novelty claim is made for the formalization.
 

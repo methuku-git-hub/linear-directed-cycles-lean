@@ -7,7 +7,22 @@ with OpenAI Codex under Abhishek Methuku's direction. They follow the
 Apache-2.0 licensing of the earlier Lean project. This does not license
 the source manuscript or alter the rights in any cited work.
 
-The dependency Nearly linear directed cycles in vertex-transitive
-digraphs, Copyright 2026 Abhishek Methuku, is licensed under Apache-2.0.
-It is fetched at the revision in lake-manifest.json. Its original NOTICE
-and all dependency notices continue to apply.
+The DirectedCycles directory contains 1,049 unmodified Lean modules from
+Nearly linear directed cycles in vertex-transitive digraphs, revision
+16f43c7731a2d973e989c5e9006b62088dd3068d. The manuscript and other files
+of that project are outside this distribution. Its original notice follows.
+
+Nearly linear directed cycles in vertex-transitive digraphs
+Copyright 2026 Abhishek Methuku
+
+The Lean development and verification tools are licensed under Apache-2.0.
+Mathematical authorship of the manuscript belongs to Bowen Li and Abhishek
+Methuku. The archived manuscript is included as mathematical source material
+and retains its existing rights; this software licence does not relicense it.
+Cited papers, dependencies, and reused material retain their original rights
+and notices. In particular, TotallyDisconnectedNeighbourhoods.lean retains
+its attribution for material adapted from Mathlib under Apache-2.0.
+
+The formalization and verification tooling were produced with OpenAI Codex
+at Abhishek Methuku's direction. This notice does not claim independent human
+review of every formal proof or of the complete manuscript.
