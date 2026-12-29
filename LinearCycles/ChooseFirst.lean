@@ -33,10 +33,11 @@ variable (hc : Connected X) (hξ : 3*ξ ≤ τ^4)
   (hl : ListHeight γ γ₀ s.size n)
 include hg hr hs ha htau hl hc hξ
 
-theorem first_with (F : Law.Family V (Outcome X s.turn.Ω))
-    (hf : F.Bounds G.law X (s.size^4) location (6*height s.size) (8*height s.size)) :
-    ∃ x R₀, G.FirstDraw (turnCosts a h) D₂ n x R₀ ∧ F.pass x := by
-  obtain ⟨x,hx,hb,hd,ho,hf'⟩ := G.draw_all a h hg hr hs ha htau hc hξ hl F hf
+theorem first_with_extra (F : Law.Family V (Outcome X s.turn.Ω))
+    (hf : F.Bounds G.law X (s.size^4) location (6*height s.size) (8*height s.size))
+    {Z : Draw X s.turn.Ω → Prop} (hZ : CanImpose G.law Z) :
+    ∃ x R₀, G.FirstDraw (turnCosts a h) D₂ n x R₀ ∧ F.pass x ∧ Z x := by
+  obtain ⟨x,hx,hb,hd,ho,hf'⟩ := G.draw_all_extra a h hg hr hs ha htau hc hξ hl F hf hZ
   let D := G.activeRules (turnCosts a h) D₂ n
   obtain ⟨w,hw,hu⟩ := G.remove (turnCosts a h) D₂ n hx
   let R₀ := surviving (color X) D.uses G.Z G.weight (choices x) w
@@ -53,6 +54,12 @@ theorem first_with (F : Law.Family V (Outcome X s.turn.Ω))
   exact fun Y hy => deletions_sampled G.rates D (hl.scales G.scales)
     (G.weighted hc hξ hl) G.frame.small (G.cover hξ hl)
     (G.frame.intensity G.rates) hk hb hw hy
+
+theorem first_with (F : Law.Family V (Outcome X s.turn.Ω))
+    (hf : F.Bounds G.law X (s.size^4) location (6*height s.size) (8*height s.size)) :
+    ∃ x R₀, G.FirstDraw (turnCosts a h) D₂ n x R₀ ∧ F.pass x := by
+  obtain ⟨x,R₀,ha,hb,_⟩ := G.first_with_extra a h hg hr hs ha htau hc hξ hl F hf (trivial_extra _)
+  exact ⟨x,R₀,ha,hb⟩
 
 theorem first_draw :
     ∃ x R₀, G.FirstDraw (turnCosts a h) D₂ n x R₀ := by

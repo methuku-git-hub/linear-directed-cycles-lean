@@ -42,11 +42,13 @@ structure CheckedDraws (hs : s.Setup γ γ₀ D₂ F₀) (hg : γ₀ ≤ 1) (ht'
     data.frozen data.book.allow (before v) data.y
 
 include he in
-theorem both_draws (hc : Connected X) (htau : τ ≤ 1/10^40) (hξ : 3*ξ ≤ τ^4)
-    (h₁ : OfferSetup s.size D₂) : Nonempty (G.CheckedDraws hs hg ht' d J₀) := by
+theorem both_draws_extra (hc : Connected X) (htau : τ ≤ 1/10^40) (hξ : 3*ξ ≤ τ^4)
+    (h₁ : OfferSetup s.size D₂)
+    {Z : Draw X s.turn.Ω → Prop} (hZ : CanImpose G.law Z) :
+    ∃ m : G.CheckedDraws hs hg ht' d J₀, Z m.data.x := by
   obtain ⟨J,s₁,ho⟩ := G.seed_order hg hs.reserve hs.ready hs.stamps he
-  obtain ⟨m,ha⟩ := G.first_choice hs hc hg htau hξ h₁ (by decide : 8 ≤ 100) _
-    (G.all_first hs.ready ht' hg hs.reserve hs.stamps s₁ he)
+  obtain ⟨m,ha,hz⟩ := G.first_choice_extra hs hc hg htau hξ h₁ (by decide : 8 ≤ 100) _
+    (G.all_first hs.ready ht' hg hs.reserve hs.stamps s₁ he) hZ
   obtain ⟨K,s₂⟩ := m.next_order hg he
   let P := fun v => G.allSecond hs.ready ht' hg hs.reserve hs.stamps s₁ s₂ m.frozen m.book.allow (ha v)
   have hp (v : V) : Reliable (G.offerLaw _) (m.stations v) (Guards.allowance s.size 8) (P v) :=
@@ -54,7 +56,13 @@ theorem both_draws (hc : Connected X) (htau : τ ≤ 1/10^40) (hξ : 3*ξ ≤ τ
       (G.saved _ _) m.sparse_first ho (bundle_count m.wiring m.table) le_rfl (ha v)
       (m.later_window hg v) (m.later_event v d)
   obtain ⟨y,hy,⟨f⟩,hb⟩ := m.reselect hc hξ (by decide : 8 ≤ 100) P hp
-  exact ⟨⟨{m with y := y,positive := hy,assigned := f},J,s₁,ho,K,s₂,ha,hb⟩⟩
+  exact ⟨⟨{m with y := y,positive := hy,assigned := f},J,s₁,ho,K,s₂,ha,hb⟩,hz⟩
+
+include he in
+theorem both_draws (hc : Connected X) (htau : τ ≤ 1/10^40) (hξ : 3*ξ ≤ τ^4)
+    (h₁ : OfferSetup s.size D₂) : Nonempty (G.CheckedDraws hs hg ht' d J₀) := by
+  obtain ⟨m,_⟩ := G.both_draws_extra hs hg ht' he hc htau hξ h₁ (trivial_extra _)
+  exact ⟨m⟩
 
 
 

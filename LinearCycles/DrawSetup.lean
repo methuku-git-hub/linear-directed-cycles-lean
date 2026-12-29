@@ -57,10 +57,17 @@ include hc hg htau hξ
 theorem choose_prepared : ∃ x R₀, G.prepared hs x R₀ :=
   G.first_draw hs.ready hs.stamps hg hs.reserve hs.products hs.budget htau hc hξ hs.lists
 
+theorem choose_with_extra (F : Law.Family V (Outcome X s.turn.Ω))
+    (hf : F.Bounds G.law X (s.size^4) location (6*height s.size) (8*height s.size))
+    {Z : Draw X s.turn.Ω → Prop} (hZ : CanImpose G.law Z) :
+    ∃ x R₀, G.prepared hs x R₀ ∧ F.pass x ∧ Z x :=
+  G.first_with_extra hs.ready hs.stamps hg hs.reserve hs.products hs.budget htau hc hξ hs.lists F hf hZ
+
 theorem choose_with (F : Law.Family V (Outcome X s.turn.Ω))
     (hf : F.Bounds G.law X (s.size^4) location (6*height s.size) (8*height s.size)) :
-    ∃ x R₀, G.prepared hs x R₀ ∧ F.pass x :=
-  G.first_with hs.ready hs.stamps hg hs.reserve hs.products hs.budget htau hc hξ hs.lists F hf
+    ∃ x R₀, G.prepared hs x R₀ ∧ F.pass x := by
+  obtain ⟨x,R₀,ha,hb,_⟩ := G.choose_with_extra hs hc hg htau hξ F hf (trivial_extra _)
+  exact ⟨x,R₀,ha,hb⟩
 
 end Network
 end Selection

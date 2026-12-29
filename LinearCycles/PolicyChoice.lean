@@ -47,9 +47,10 @@ theorem test_volume (v : V) : ((s.nearSites v).card:ℝ) ≤ exp ((s.size:ℝ)^1
   (G.site_volume _).trans (exp_le_exp.mpr (pow_le_pow_right₀ G.scales.one (by decide)))
 
 include hc hg htau hξ h₁ in
-theorem first_choice {m : ℕ} (hm : m ≤ 100) (P : V → Draw X s.turn.Ω → Prop)
-    (hp : ∀ v, Reliable G.law (s.nearCoords v) (Guards.allowance s.size m) (P v)) :
-    ∃ l : G.Staged hs, ∀ v, P v l.x := by
+theorem first_choice_extra {m : ℕ} (hm : m ≤ 100) (P : V → Draw X s.turn.Ω → Prop)
+    (hp : ∀ v, Reliable G.law (s.nearCoords v) (Guards.allowance s.size m) (P v))
+    {Z : Draw X s.turn.Ω → Prop} (hZ : CanImpose G.law Z) :
+    ∃ l : G.Staged hs, (∀ v, P v l.x) ∧ Z l.x := by
   have hb : 8*height s.size ≤ Guards.allowance s.size m := by
     refine le_trans ?_ (budget_left G.scales.large hm)
     unfold height
@@ -60,7 +61,7 @@ theorem first_choice {m : ℕ} (hm : m ≤ 100) (P : V → Draw X s.turn.Ω → 
     point_bounds _ _ (by unfold height; positivity) G.volume_estimate
       (fun v x y hx hy he => not_congr ((hp v).reads x y hx hy he))
       (fun v => (hp v).risk.trans (exp_le_exp.mpr (neg_le_neg hb)))
-  obtain ⟨x,R₀,hd,hp'⟩ := G.choose_with hs hc hg htau hξ F hf
+  obtain ⟨x,R₀,hd,hp',hz⟩ := G.choose_with_extra hs hc hg htau hξ F hf hZ
   obtain ⟨w⟩ := sample_wiring (G.sampled _ hd)
   obtain ⟨y,hy,_,f⟩ := G.second_with hs.ready hs.stamps hs.products w h₁.partners hd
     h₁.orders h₁.witnesses hc hξ hs.lists (noTests V _) (noTests_bounds _)
@@ -69,7 +70,14 @@ theorem first_choice {m : ℕ} (hm : m ≤ 100) (P : V → Draw X s.turn.Ω → 
     (zero_lt_one.trans_le G.scales.center) G.scales.positive (by
       rw [G.scales.degree]
       exact le_trans (by norm_num) h₁.partners.large)
-  exact ⟨⟨h₁,by linarith only [hh],x,R₀,hd,w,y,hy,f.some⟩,fun v => not_not.mp (hp' v)⟩
+  exact ⟨⟨h₁,by linarith only [hh],x,R₀,hd,w,y,hy,f.some⟩,(fun v => not_not.mp (hp' v)),hz⟩
+
+include hc hg htau hξ h₁ in
+theorem first_choice {m : ℕ} (hm : m ≤ 100) (P : V → Draw X s.turn.Ω → Prop)
+    (hp : ∀ v, Reliable G.law (s.nearCoords v) (Guards.allowance s.size m) (P v)) :
+    ∃ l : G.Staged hs, ∀ v, P v l.x := by
+  obtain ⟨l,hp',_⟩ := G.first_choice_extra hs hc hg htau hξ h₁ hm P hp (trivial_extra _)
+  exact ⟨l,hp'⟩
 
 
 end Network
