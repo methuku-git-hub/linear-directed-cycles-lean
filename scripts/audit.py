@@ -8,12 +8,20 @@ root = Path(__file__).resolve().parents[1]
 cfg = json.loads((root / 'comparator.json').read_text())
 challenge = root / 'CycleGap/Challenge.lean'
 solution = root / 'CycleGap/Solution.lean'
+assert 'public import LinearCycles\n' in solution.read_text()
 expected = {'propext', 'Classical.choice', 'Quot.sound'}
 assert set(cfg['permitted_axioms']) == expected
-assert cfg['theorem_names'] == ['CycleGap.perimeter']
+assert cfg['theorem_names'] == ['CycleGap.linear', 'CycleGap.perimeter']
 assert cfg['challenge_module'] == 'CycleGap.Challenge'
 assert cfg['solution_module'] == 'CycleGap.Solution'
-for path in [*root.glob('*.lean'), *root.glob('LinearCycles/*.lean'), *root.glob('CycleGap/*.lean')]:
+# Include all local modules in the additional private-declaration audit.
+library_check = root / 'scripts/CheckLibrary.lean'
+modules = {'CycleGap.Solution', 'LinearCycles'}
+modules.update('LinearCycles.' + path.stem for path in root.glob('LinearCycles/*.lean'))
+imports = re.findall(r'^import all (\S+)$', library_check.read_text(), re.M)
+assert sorted(imports) == sorted(modules)
+for path in [*root.glob('*.lean'), *root.glob('LinearCycles/*.lean'),
+             *root.glob('CycleGap/*.lean'), library_check]:
     s = path.read_text()
     assert len(s.splitlines()) <= 10000
     if path.name == 'lakefile.lean':
@@ -23,13 +31,20 @@ for path in [*root.glob('*.lean'), *root.glob('LinearCycles/*.lean'), *root.glob
         assert len(s.splitlines()) <= 1000 and len(s.encode()) <= 102400
         assert all(t.startswith('Mathlib.') for t in re.findall(r'^public import (\S+)', s, re.M))
         continue
-    assert 'CycleGap.Challenge' not in s, path
+    if path == library_check:
+        # This diagnostic names the Challenge to reject it at run time.
+        assert not re.search(r'(?m)^.*\bimport\b.*CycleGap\.Challenge', s)
+    else:
+        assert 'CycleGap.Challenge' not in s, path
     assert not re.search(r'\b(sorry|admit|axiom|sorryAx|unsafe|native_decide|ofReduceBool)\b', s), path
 
-def target(path):
-    return path.read_text().split('theorem perimeter :',1)[1].split(':= by',1)[0]
+def target(path, name):
+    return path.read_text().split(f'theorem {name} :',1)[1].split(':= by',1)[0]
 
-assert target(challenge) == target(solution)
+for name in cfg['theorem_names']:
+    short = name.split('.')[-1]
+    assert target(challenge, short) == target(solution, short)
+assert challenge.read_text().count('  sorry\n') == len(cfg['theorem_names'])
 out = subprocess.run(['lake','env','lean','Audit.lean'], cwd=root, check=True,
                      text=True,stdout=subprocess.PIPE).stdout
 print(out, end='')
@@ -39,7 +54,8 @@ requests = re.findall(r'^#print axioms (\S+)$', (root / 'Audit.lean').read_text(
 assert len(rows) == len(requests) == (root / 'Audit.lean').read_text().count('#print axioms ')
 for requested, (actual, _) in zip(requests, rows):
     assert actual in (requested, 'LinearCycles.' + requested), (requested, actual)
-assert 'CycleGap.perimeter' in dict(rows)
+assert set(cfg['theorem_names']) <= set(dict(rows))
 for name, axioms in rows:
     assert {item.strip() for item in axioms.split(',') if item.strip()} <= expected, name
-print('Passed source and axiom checks for',len(rows),'declarations.')
+print('Passed source and axiom checks for', len(rows), 'named declarations.', flush=True)
+subprocess.run(['lake', 'env', 'lean', 'scripts/CheckLibrary.lean'], cwd=root, check=True)

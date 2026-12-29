@@ -1,37 +1,48 @@
 version: "v0.4"
 project:
-  name: "Linear perimeter and path gaps in vertex-transitive digraphs"
+  name: "A linear bound for directed cycles in vertex-transitive digraphs"
   description: >-
-    Theorem 1.1 of Bowen Li and Abhishek Methuku. For every m at least 1 there is
-    a connected vertex-transitive digraph of order 12m in which every cycle
-    omits at least m vertices. For each m at least 2 a connected two-generator
-    Cayley digraph of order 6m^2 has circumference 5m^2 for even m and 5m^2+3
-    for odd m. Every simple directed path in it uses at most 5m^2+20m vertices.
-    Additional Lean proofs address the fixed-scale small-growth case, reduction
-    to two walk problems and marked trimming for Theorem 1.2. The general
-    linear lower bound remains outside this comparison.
+    We formalize Theorems 1.2 and 1.1 of Bowen Li and Abhishek Methuku.
+    There is an absolute real constant δ > 0 such that every connected
+    vertex-transitive digraph on n ≥ 2 vertices contains a simple directed
+    cycle of length at least δn. Connectivity is in the underlying graph
+    and digons count. The bound has the correct order of magnitude.
+    For every m ≥ 1 a connected vertex-transitive digraph of order 12m
+    has perimeter gap at least m. For each m ≥ 2 a connected two-generator
+    Cayley digraph of order 6m² has gap exactly m² for even m and m² − 3
+    for odd m. Every simple directed path in the latter graph uses at most
+    5m² + 20m vertices. The library also proves the limiting missed path
+    fraction of 1/6, the path versus circumference bound for possibly
+    disconnected digraphs and the undirected linear cycle bound.
   authors: ["Abhishek Methuku"]
   responsible_maintainers: ["Abhishek Methuku"]
   license: "Apache-2.0"
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05C20", "05C38", "05C25"]
+  msc2020: ["05C38", "05C20", "05C25", "05C45"]
 sources:
   - title: "A linear bound for directed cycles in vertex-transitive digraphs"
     authors: ["Bowen Li", "Abhishek Methuku"]
     type: "paper"
     relationship: "formalizes"
-    id: "Manuscript reviewed 28 December 2026, Theorem 1.1 and parts of the proof of Theorem 1.2"
-    note: "The manuscript is not distributed here. Theorem 1.1 is stated in full in the Challenge and README."
+    id: "December 2026 manuscript, Theorems 1.1 and 1.2"
+    note: >-
+      Both results are stated in the Challenge. The manuscript was available
+      for this formalization and is outside the repository. No public identifier
+      for this version is asserted.
 related_formalizations:
   - title: "Nearly linear directed cycles in vertex-transitive digraphs"
     location: "https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/tree/16f43c7731a2d973e989c5e9006b62088dd3068d/directed-cycles-lean"
-    note: "Pinned Lean dependency for graph definitions, cycle assembly and structural results. It proves the earlier near-linear bound."
+    note: >-
+      The new project extends the earlier near-linear work, pinned as a Lean
+      dependency for the graph definitions, cycle assembly and structural results.
+      PALOMAR-2026-10-27-000007 v1 concerns that earlier theorem only.
 status:
   scope: >-
-    CycleGap.perimeter compares both parts of Theorem 1.1. Theorem 1.2 is
-    incomplete. The fixed-scale reduction, kernel estimates, and marked
-    trimming in LinearCycles are separate supporting results.
+    CycleGap.linear compares the full uniform lower bound. CycleGap.perimeter
+    compares both constructions, the exact Cayley gaps and the path bound.
+    The library proofs of the corollaries are included in the build and axiom
+    audit, outside the two comparison targets. See README.md and PROOF_GUIDE.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -41,29 +52,38 @@ automation:
       models: ["GPT-6"]
       framework: "OpenAI Codex"
       tool_setup: >-
-        Codex designed and implemented the proofs, checked the source statements,
-        ran Lean and inspected diagnostics, and prepared the verification files
-        at the direction of Abhishek Methuku.
+        At the direction of Abhishek Methuku, Codex read the mathematical source,
+        developed and implemented Lean proofs, ran Lean and local checks,
+        inspected diagnostics and prepared the comparison files.
   notes: >-
-    Mathematical authorship is Bowen Li and Abhishek Methuku. Only the independent
-    statement in CycleGap/Challenge.lean contains a deliberate placeholder.
-    The Solution does not import it.
+    Mathematical authorship is Bowen Li and Abhishek Methuku. Formalization
+    authorship records the human directing the Lean project. Each theorem
+    in CycleGap/Challenge.lean has a deliberate statement-only placeholder.
+    The Solution and its imports are independent of the Challenge.
 fidelity:
   divergences: >-
-    Directed cycles are injective cyclic lists with at least two vertices.
-    Integer chord sums replace the polygon turning argument. Permutation signs
-    on diagonal rows give the parity obstruction. The odd example uses a
-    lexicographic order of the selected faces. The path proof charges splits
-    to nonincreasing edges of a height function.
+    The comparison statements use injective cyclic enumerations. The lower-bound
+    proof uses finite tripling structure and a counting argument in the small
+    growth case. Several constants and the encoding of the distance and the
+    comparison process differ from the informal presentation. Integer chord
+    sums and permutation signs on diagonal rows prove the turning and parity
+    obstructions. The odd example uses a lexicographic order of the selected
+    faces. The path proof charges splits to nonincreasing edges of a height
+    function. These changes preserve the conclusions.
 review:
-  status: "agent-reviewed"
+  status: "self-assessed"
   reviewers: []
   notes: >-
-    Local automated checks. No independent human audit of the Lean proof or
-    official Palomar verification is asserted.
+    Codex checked the formal statements against the supplied manuscript and ran
+    local automated checks. No independent human review or official Palomar
+    verification is claimed.
 alignment:
   namespace: "CycleGap"
   statements:
+    - source: "Theorem 1.2"
+      lean: "CycleGap.linear"
+      module: "CycleGap.Solution"
+      status: "adapted"
     - source: "Theorem 1.1 (both parts)"
       lean: "CycleGap.perimeter"
       module: "CycleGap.Solution"

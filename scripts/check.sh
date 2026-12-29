@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 lake build LinearCycles CycleGap.Solution CycleGap.Challenge
 python3 scripts/audit.py
 if [ "${1:-}" = "--fresh" ]; then
+    # The solution imports LinearCycles, so this also replays the whole library.
     lake env leanchecker --fresh --verbose CycleGap.Solution
-    lake env leanchecker --fresh --verbose LinearCycles
+    echo 'Fresh kernel replay passed.'
 fi

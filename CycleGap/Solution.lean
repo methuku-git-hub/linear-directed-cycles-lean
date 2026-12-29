@@ -1,12 +1,13 @@
 module
 
-public import LinearCycles.Examples
+public import LinearCycles
 
 /-!
-# Linear perimeter and path gaps in vertex-transitive digraphs
+# A linear bound for directed cycles in vertex-transitive digraphs
 
-Theorem 1.1 of *A linear bound for directed cycles in vertex-transitive
-digraphs*, by Bowen Li and Abhishek Methuku.
+Theorems 1.2 and 1.1 of Bowen Li and Abhishek Methuku.
+The first result gives a uniform lower bound. The two families in the
+second show that even a longest cycle can miss a positive fraction.
 
 A digraph is a relation X. Connectivity ignores orientation. A cycle is
 an injective enumeration with cyclic adjacency, allowing length two.
@@ -17,6 +18,30 @@ digraph of a finite group, generated as a monoid by two distinct elements.
 
 public section
 namespace CycleGap
+
+/-- Theorem 1.2. A single positive real fraction works at every order.
+The graph is loopless. Connectivity uses the underlying undirected relation.
+Every ordered pair of vertices is related by an automorphism of the digraph.
+The embedding enumerates distinct vertices, and rotation supplies every arc
+of the cycle, including the closing arc. -/
+theorem linear :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ (V : Type) [Fintype V] (X : V → V → Prop),
+      2 ≤ Fintype.card V →
+      (∀ x, ¬ X x x) →
+      (∀ x y, Relation.ReflTransGen (fun u v => X u v ∨ X v u) x y) →
+      (∀ x y, ∃ g : Equiv.Perm V, g x = y ∧ ∀ u v, X (g u) (g v) ↔ X u v) →
+      ∃ k : ℕ, 2 ≤ k ∧ δ * (Fintype.card V : ℝ) ≤ k ∧
+        ∃ v : Fin k ↪ V, ∀ i, X (v i) (v (finRotate k i)) := by
+  obtain ⟨δ,hδ,h⟩ := LinearCycles.directed_linear
+  refine ⟨δ,hδ,?_⟩
+  intro V _ X hn hl hc ht
+  have hX : DirectedCycles.VertexTransitive X := by
+    intro x y
+    obtain ⟨g,he,hg⟩ := ht x y
+    exact ⟨⟨g,hg⟩,he⟩
+  rw [← Nat.card_eq_fintype_card] at hn ⊢
+  obtain ⟨C,hC⟩ := h V X hn hl hc hX
+  exact ⟨C.length,C.two_le,hC,C.vertex,C.arc⟩
 
 /-- Both families, with the circumference c witnessed by an actual cycle.
 The universal bound on k certifies that c is the maximum. In the second

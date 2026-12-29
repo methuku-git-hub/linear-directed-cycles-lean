@@ -10,7 +10,7 @@ namespace LinearCycles
 open DirectedCycles
 
 /-- The uniform linear lower bound in Theorem 1.2, with its constant fixed.
-The general assertion that such a constant exists is still open in this development. -/
+The theorem `LinearCycles.directed_linear` supplies such a positive constant. -/
 def LinearBound (δ : ℝ) : Prop :=
   ∀ (V : Type) [Fintype V] (D : Digraph V), 2 ≤ Nat.card V →
     Loopless D → Connected D → VertexTransitive D →

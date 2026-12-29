@@ -3,6 +3,7 @@ import LinearCycles
 import CycleGap.Solution
 
 open LinearCycles
+#print axioms CycleGap.linear
 #print axioms CycleGap.perimeter
 #print axioms perimeter_layered
 #print axioms perimeter_cayley
@@ -2416,3 +2417,44 @@ open LinearCycles
 #print axioms Pieces.Selection.Network.PairedTour.transfer_family
 #print axioms Pieces.Selection.Network.PairedTour.transfer_roots
 #print axioms Pieces.Selection.Network.PairedTour.transfer_pair
+#print axioms Pieces.Selection.calibrate
+#print axioms Pieces.Selection.Calibration.deep
+#print axioms Pieces.Selection.Calibration.uniform
+#print axioms Pieces.Selection.Calibration.wide_nat
+#print axioms Pieces.Selection.Calibration.high
+#print axioms Pieces.Selection.Calibration.steps
+#print axioms Pieces.Selection.Calibration.initial
+#print axioms Pieces.Selection.Calibration.enough
+#print axioms Pieces.Selection.Calibration.room
+#print axioms Pieces.Selection.Calibration.strong
+#print axioms Pieces.Selection.Calibration.horizons
+#print axioms Pieces.Selection.Calibration.powers_bound
+#print axioms Pieces.Selection.Calibration.tall
+#print axioms Pieces.Selection.Calibration.scale
+#print axioms linear_cycle
+#print axioms directed_linear
+#print axioms linear_consequences
+#print axioms Pieces.Selection.Network.PairedTour.center_count
+#print axioms Pieces.Selection.Network.PairedTour.center_near
+#print axioms Pieces.Selection.Network.PairedTour.site_positive
+#print axioms Pieces.Selection.Network.PairedTour.many_union
+#print axioms Pieces.Selection.Network.PairedTour.close_count
+#print axioms Pieces.Selection.Network.PairedTour.region_size
+#print axioms Pieces.Selection.Network.PairedTour.located
+#print axioms Pieces.Selection.Network.PairedTour.local_route
+#print axioms Pieces.Selection.Network.PairedTour.moment_margin
+#print axioms Pieces.Selection.Network.PairedTour.family_bound
+#print axioms Pieces.Selection.Network.PairedTour.root_bound
+#print axioms Pieces.Selection.Network.PairedTour.correction
+#print axioms Pieces.Selection.Network.PairedTour.light_eq
+#print axioms Pieces.Selection.Network.PairedTour.cost_le
+#print axioms Pieces.Selection.Network.PairedTour.exp_le
+#print axioms Pieces.Selection.Network.PairedTour.calibrated_geometry
+#print axioms Pieces.Selection.Network.PairedTour.balls
+#print axioms Pieces.Selection.Network.PairedTour.ends_few
+#print axioms Pieces.Selection.Network.PairedTour.sized
+#print axioms Pieces.Selection.Network.PairedTour.initialized
+#print axioms Pieces.Selection.Network.PairedTour.can_pack
+#print axioms Pieces.Selection.Network.PairedTour.members_count
+#print axioms Pieces.Selection.Network.PairedTour.adjacent_count
+#print axioms Pieces.Selection.Network.PairedTour.vicinity_count

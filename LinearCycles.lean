@@ -109,3 +109,4 @@ public import LinearCycles.NextRound
 public import LinearCycles.CostTails
 public import LinearCycles.SelectionTheorem
 public import LinearCycles.TourMetric
+public import LinearCycles.DirectedLinear
