@@ -40,7 +40,7 @@ variable {l : ℕ} (b₀ : OrderScale s.size D₂ l)
   (hl : ListHeight γ γ₀ s.size n)
   (F : Law.Family V (fun _ : ↥(G.board (turnCosts a h) x w) => Bool))
   (hF : F.Bounds (G.offerLaw _) X (2*s.size^4) (Cascade.station finish)
-    (6*height s.size) ((s.size:ℝ)^20))
+    (6*height s.size) ((s.size:ℝ)^19))
 
 structure Assigned (hs : ProductScale s.size D₂ n)
     (h₀ : G.FirstDraw (turnCosts a h) D₂ n x R₀)

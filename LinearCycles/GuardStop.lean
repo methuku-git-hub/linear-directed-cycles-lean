@@ -31,7 +31,7 @@ theorem stable_cap (h : F.stable J j x t) (hi : ∀ A, (F.tests A).total J 0 x +
   linarith only [hi (insert m A),hh]
 
 theorem all_steps (ht : 0 ≤ t) (hi : ∀ A, (F.tests A).total J 0 x + t ≤ U)
-    (hj : ∀ k < n, F.stable J k x t → ∀ A a,
+    (hj : ∀ k < n, F.stable J k x t → ∀ A a, (P (J k)).mass a ≠ 0 →
       ∑ z ∈ F.affected (J k), F.change A J k x a z ≤ b)
     (h : ∀ A, ¬ F.failure A J n U b t x) :
     ∀ j ≤ n, F.stable J j x t := by
@@ -51,7 +51,7 @@ theorem all_steps (ht : 0 ≤ t) (hi : ∀ A, (F.tests A).total J 0 x + t ≤ U)
 theorem individual (ht : 0 ≤ t) (hi : ∀ A, (F.tests A).total J 0 x + t ≤ U)
     (hj : ∀ z, F.coords z = ∅) (h : ∀ A, ¬ F.failure A J n U 0 t x) :
     ∀ j ≤ n, F.stable J j x t :=
-  F.all_steps ht hi (fun _ _ _ A a => F.no_support hj A J _ x a) h
+  F.all_steps ht hi (fun _ _ _ A a _ => F.no_support hj A J _ x a) h
 
 end Collection
 

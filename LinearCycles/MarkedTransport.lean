@@ -35,8 +35,8 @@ theorem transport (hj : Set.InjOn J ↑(range n))
   refine (F.tests A).reservations J (F.allowed A J U b) hj
     (fun j _ _ h k hk => h k (by omega)) (fun _ _ _ _ h => F.allowed_past h A U b)
     hi (fun z => (add_le_add le_rfl (F.cost A z _)).trans (hl z)) ?_ hL hb ht hu
-  intro j h x ha a
-  exact (F.jump ha (ht.le.trans hu) (fresh J hj j h) a).trans hjmp
+  intro j h x ha a hm
+  exact (F.jump ha (ht.le.trans hu) (fresh J hj j h) a hm).trans hjmp
 
 theorem no_support (h : ∀ z, F.coords z = ∅) (A : Finset (I × V)) (J : ℕ → ι)
     (j : ℕ) (x : ∀ i, Ω i) (a : Ω (J j)) :

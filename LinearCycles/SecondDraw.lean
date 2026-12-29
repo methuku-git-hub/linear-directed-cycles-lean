@@ -40,7 +40,7 @@ variable {l : ℕ} (b₀ : OrderScale s.size D₂ l)
   (hl : ListHeight γ γ₀ s.size n)
   (F : Law.Family V (fun _ : ↥(G.board (turnCosts a h) x w) => Bool))
   (hF : F.Bounds (G.offerLaw _) X (2*s.size^4) (Cascade.station finish)
-    (6*height s.size) ((s.size:ℝ)^20))
+    (6*height s.size) ((s.size:ℝ)^19))
 
 include hc hξ hl a₀ a₁ hF in
 theorem draw_matched :

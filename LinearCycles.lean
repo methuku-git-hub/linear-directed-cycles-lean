@@ -81,3 +81,7 @@ public import LinearCycles.BidAllocation
 public import LinearCycles.CleanExists
 public import LinearCycles.MatchedTour
 public import LinearCycles.StagedBounds
+public import LinearCycles.CoreComparison
+public import LinearCycles.TwiceRoot
+public import LinearCycles.SecondChoice
+public import LinearCycles.LaterTests

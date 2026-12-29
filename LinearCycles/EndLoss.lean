@@ -40,7 +40,7 @@ theorem end_stable (hj : j ≤ n) : (s.losses h S₀).stable J j x (cutoff N (D�
     (by unfold cutoff; positivity) (fun A => ?_) ?_ hx j hj
   · exact ((s.end_start h hd hs A x).trans s.error_small).trans
       ((le_add_of_nonneg_right (by unfold cutoff; positivity)).trans s.slack)
-  intro k hk _ A a
+  intro k hk _ A a _
   exact (familyTests E s.scale s.site h.charge F₀ h.active W).end_jump S₀
     (fresh J s.injective k hk) (by unfold cutoff; positivity) (hc k hk A) a
 

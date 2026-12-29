@@ -26,7 +26,7 @@ structure WitnessScale (N k : ℕ) : Prop where
   rate : 1 ≤ rootRate N
   span : 3*(3*10^12+(rootDegree N:ℝ)) ≤ exp (rootRate N)
   slack : Slack (offerSize N) (20*rootRate N) k
-  resize : 20*rootRate N * ((N^15:ℕ):ℝ) ≤ (N:ℝ)^20
+  resize : 20*rootRate N * ((N^15:ℕ):ℝ) ≤ (N:ℝ)^19
 
 theorem witness_scale (k : ℕ) (hk : 0 < k) : ∀ᶠ N in atTop, WitnessScale N k := by
   have hh := tendsto_natCast_atTop_atTop (R := ℝ)

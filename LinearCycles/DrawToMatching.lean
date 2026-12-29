@@ -31,7 +31,7 @@ variable (hvt : VertexTransitive X)
   (hread : C.reads id) (hrank : C.rank k)
   (hcost : ∀ i, C.expected (bids M hr) i ≤ c⁻¹/10^6)
   (he : c⁻¹*degreeScale N = offerSize N)
-  (hF : hf.Bounds (bids M hr) X (2*r) (station finish) (6*height N) ((N:ℝ)^20))
+  (hF : hf.Bounds (bids M hr) X (2*r) (station finish) (6*height N) ((N:ℝ)^19))
 
 include s net hτ hB hp hc hv hd a ht hvt g hdist hread hrank hcost he hF in
 theorem matched_draw (w : ExitWiring R)

@@ -52,7 +52,7 @@ theorem turn_stable (hd : δ ≤ 1/10) (hf : G.validForecast J n x) (hc : G.cont
     (hx : ∀ A, ¬badTurn F J n d J₀ A x) (hk : j ≤ n) :
     F.stable J j x (cutoff N (10*J₀)) := by
   refine F.all_steps (U := (N:ℝ)^110) (b := turnCost N d) (by unfold cutoff; positivity)
-    (fun A => h₀ A x) (fun k ht _ A a => ?_) hx j hk
+    (fun A => h₀ A x) (fun k ht _ A a _ => ?_) hx j hk
   exact G.group_jump hd (fresh J hj k ht) (by unfold strongCost cutoff; positivity)
     (hc k ht A) (hf k ht) a
 

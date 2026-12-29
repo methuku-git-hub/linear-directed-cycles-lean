@@ -27,17 +27,17 @@ def change (A : Finset (I × V)) (J : ℕ → ι) (j : ℕ) (x : ∀ i, Ω i) (a
   |(F.tests A).term J z (j+1) (Function.update x (J j) a) - (F.tests A).term J z j x|
 
 def allowed (A : Finset (I × V)) (J : ℕ → ι) (U b : ℝ) (j : ℕ) (x : ∀ i, Ω i) :=
-  ∀ k ≤ j, F.capped A J k x U ∧ ∀ a, ∑ z ∈ F.affected (J k), F.change A J k x a z ≤ b
+  ∀ k ≤ j, F.capped A J k x U ∧ ∀ a, (P (J k)).mass a ≠ 0 → ∑ z ∈ F.affected (J k), F.change A J k x a z ≤ b
 
 theorem jump (h : F.allowed A J U b j x) (hu : 0 ≤ U)
-    (hj : J j ∉ past J j) (a : Ω (J j)) :
+    (hj : J j ∉ past J j) (a : Ω (J j)) (ha : (P (J j)).mass a ≠ 0) :
     ∑ z, F.change A J j x a z ≤ b + 3 * F.hitPrice U := by
   have hs : ∀ z ∈ univ \ F.affected (J j), J j ∉ F.coords z := by
     intro z hz he
     exact (mem_sdiff.mp hz).2 (mem_filter.mpr ⟨mem_univ _,he⟩)
   obtain ⟨hh,hi⟩ := h j le_rfl
   rw [← sum_sdiff (subset_univ (F.affected (J j))),add_comm]
-  exact add_le_add (hi a) (F.outside hh hu hs hj a)
+  exact add_le_add (hi a ha) (F.outside hh hu hs hj a)
 
 theorem total_eq {x y : ∀ i, Ω i} (h : Agree (past J j) x y) (A : Finset (I × V)) :
     (F.tests A).total J j x = (F.tests A).total J j y :=

@@ -64,7 +64,7 @@ theorem reservations
     (hpast : ∀ j < n, ∀ x y, Agree (past J j) x y → (ok j x ↔ ok j y))
     (hi : ∀ x, F.total J 0 x ≤ U)
     (hl : ∀ v, (F.I v).card + ∑ i ∈ past J n, q P (F.H v) i ≤ L)
-    (hjmp : ∀ j < n, ∀ x, ok j x → ∀ a,
+    (hjmp : ∀ j < n, ∀ x, ok j x → ∀ a, (P (J j)).mass a ≠ 0 →
       ∑ v, |F.term J v (j+1) (Function.update x (J j) a) - F.term J v j x| ≤ b)
     {t : ℝ} (hL : 1 ≤ L) (hb : 0 < b) (ht : 0 < t) (hu : t ≤ U) :
     (independent P).prob (fun x => ∃ j < n, ok j x ∧ t ≤ |F.total J (j+1) x - F.total J 0 x|)
@@ -101,7 +101,10 @@ theorem reservations
         · subst i; simp
         rw [Function.update_of_ne e,he i ((mem_insert.mp hi).resolve_left e)]
       simp_rw [fun v => F.dep J v (j+1) y _ ha]
-      exact hjmp j h x ho _
+      apply hjmp j h x ho
+      intro ht
+      apply hy
+      exact prod_eq_zero (mem_univ (J j)) (by simp only [freeze,ite_eq_right (fresh J hj j h),ht])
   }
   rw [show (96:ℝ) = 32*(2+1) by norm_num]
   exact T.concentration hL hb (by norm_num) ht hu

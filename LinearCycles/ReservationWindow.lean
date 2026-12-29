@@ -3,7 +3,7 @@ module
 public import LinearCycles.SampledCount
 public import LinearCycles.MatchedTour
 
-/-! The same local lemma can include additional events of rarity exp(−N²⁰) per unit, using the doubled base radius. -/
+/-! The same local lemma can include additional events of rarity exp(−N¹⁹) per unit, using the doubled base radius. -/
 
 @[expose] public section
 noncomputable section
@@ -29,7 +29,7 @@ variable {M : Finset (Cell (Active R))} {c : ℝ} (hr : 1 ≤ c)
 omit [Fintype V] in
 include a in
 theorem reserve_window
-    (hb : hf.Bounds (bids M hr) X (2*r) (station finish) (6*height N) ((N:ℝ)^20)) :
+    (hb : hf.Bounds (bids M hr) X (2*r) (station finish) (6*height N) ((N:ℝ)^19)) :
     (hf.stretch (N^15)).Bounds (bids M hr) X (2*r) (station finish)
       (9+3*rootRate N) (20*rootRate N) := by
   have hn : 0 < N := by exact_mod_cast (show 0 < (N:ℝ) by linarith [a.one])
