@@ -1,12 +1,32 @@
 # A linear bound for directed cycles in vertex-transitive digraphs
 
-**Bowen Li and Abhishek Methuku** · Lean 4
+**Paper authors** — Bowen Li and Abhishek Methuku.
 
 [Statements](CycleGap/Challenge.lean) · [Proofs](CycleGap/Solution.lean) · [Proof guide](PROOF_GUIDE.md) · [Build and check](#build-and-check) · [Verification record](VERIFICATION.md)
 
-This repository proves **Theorems 1.1 and 1.2**. Both [comparison targets](comparator.json) state the graph hypotheses and the conclusion using Mathlib alone. Neither proof assumes a result from the manuscript. No official Palomar verification or registration is claimed for this version.
+This Lean 4 formalisation proves **both bounds unconditionally**. [Theorem 1.1](CycleGap/Solution.lean#L49) gives the upper-bound constructions, including the exact circumference and the path bound for the two-generator Cayley digraphs. [Theorem 1.2](CycleGap/Solution.lean#L27) gives a uniform linear lower bound for every connected vertex-transitive digraph on at least two vertices.
 
-## Theorem 1.2
+The numbering and abstract follow the revised manuscript, intended to replace [arXiv:2607.05807v2](https://arxiv.org/abs/2607.05807v2). The public version gives an $\Omega(\sqrt n)$ guarantee and examples with gap at least $n/12$.
+
+## Paper abstract
+
+A digraph is vertex-transitive if its symmetries can take any vertex to any other while preserving the directed edges. How long a directed cycle must a connected vertex-transitive digraph on $n$ vertices contain? We prove a lower bound of $\delta n$ for $n\ge 2$ and an absolute constant $\delta>0$. This improves the bound of order $n^{1/3}$ of Bucić, Hendrey, Mohar, Steiner and Yepremyan and gives the same order of magnitude as in undirected graphs.
+
+In the other direction, Bucić et al. answered a question of Alspach by constructing examples in which a longest cycle misses a number of vertices growing at least logarithmically with $n$. For infinitely many $n$ we construct examples in which a longest directed cycle misses exactly $n/6$ vertices and the proportion missed by a longest directed path also tends to $1/6$. The vertices form a finite group and the two arcs out of each vertex correspond to right multiplication by two fixed elements. Together our results settle two conjectures of Bucić et al.
+
+## What Lean proves
+
+Write $c(X)$ for the length of a longest directed cycle in an $n$-vertex digraph $X$. [Bucić, Hendrey, Mohar, Steiner and Yepremyan](https://arxiv.org/abs/2602.16333) proved $c(X)=\Omega(n^{1/3})$ for every connected vertex-transitive digraph and constructed examples with a logarithmic lower bound on $n-c(X)$. The revised paper gives a linear bound in each direction, settling their Conjectures 4.1 and 4.2.
+
+| Result in the revised manuscript | Lean statement | Bound |
+| --- | --- | --- |
+| Theorem 1.1(i) | [CycleGap.perimeter](CycleGap/Solution.lean#L49) | For every $m\ge 1$ there is an example on $12m$ vertices with $c(X)\le 11m$. |
+| Theorem 1.1(ii) | [CycleGap.perimeter](CycleGap/Solution.lean#L49) | For every $m\ge 2$ there is a two-generator Cayley digraph on $6m^2$ vertices with $c(X)=5m^2$ for even $m$ and $c(X)=5m^2+3$ for odd $m$. Every directed path has at most $5m^2+20m$ vertices. |
+| Theorem 1.2 | [CycleGap.linear](CycleGap/Solution.lean#L27) | One absolute $\delta>0$ gives $c(X)\ge\delta n$ for all $n\ge 2$ and all connected vertex-transitive digraphs of order $n$. |
+
+Both comparison statements use Mathlib alone. The proofs use the pinned library of the earlier project, including its **proved** structural results. The only axioms used are Lean’s standard `propext`, `Classical.choice` and `Quot.sound`.
+
+## Theorem 1.2 · Universal lower bound
 
 There is a real constant $\delta>0$ such that every finite connected vertex-transitive digraph of order $n\ge 2$ contains a simple directed cycle of length at least $\delta n$.
 
@@ -28,7 +48,7 @@ The [undirected argument](LinearCycles/Undirected.lean) replaces each edge by th
 
 The proof establishes existence without optimizing $\delta$. The [module guide](PROOF_GUIDE.md) describes the reductions, sampling estimates, comparison argument and selection rounds in detail.
 
-## Theorem 1.1
+## Theorem 1.1 · Upper-bound constructions
 
 [CycleGap.perimeter](CycleGap/Solution.lean#L49) proves both constructions. The perimeter gap is the number of vertices omitted by a longest directed cycle. All the graphs below are finite, loopless, connected after forgetting arc orientations, and vertex-transitive. A directed cycle has distinct vertices and includes its closing arc. Digons count. A simple directed path may start and end anywhere.
 
@@ -71,6 +91,8 @@ lake comparator --config comparator.json
 ```
 
 ## Provenance and scope
+
+The [verification record](VERIFICATION.md) reports local checks. Official Palomar verification and registration are separate steps.
 
 The [earlier project](https://github.com/methuku-git-hub/Nearly-linear-directed-cycles-in-vertex-transitive-digraphs/tree/16f43c7731a2d973e989c5e9006b62088dd3068d/directed-cycles-lean) supplies the graph definitions and proved library results, including finite tripling structure and cycle assembly. The [October 2026 Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-10-27-000007&version=1) concerns the earlier near-linear theorem only.
 
